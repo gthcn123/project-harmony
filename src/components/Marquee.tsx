@@ -17,11 +17,7 @@ export function Marquee({ items, itemsAr }: { items: string[]; itemsAr?: string[
       >
         {looped.map((item, i) => (
           <div key={i} className="flex shrink-0 items-center gap-8">
-            <span
-              className={`text-lg sm:text-2xl text-foreground/80 ${lang === "ar" ? "font-sans" : "font-display"}`}
-            >
-              {item}
-            </span>
+            <span className="font-display text-lg sm:text-2xl text-foreground/80">{item}</span>
             <span className="text-lg sm:text-2xl text-[oklch(0.42_0.2_255)]">✦</span>
           </div>
         ))}
