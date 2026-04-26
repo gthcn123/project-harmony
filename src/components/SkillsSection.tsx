@@ -50,7 +50,7 @@ export function SkillsSection() {
         <div className="relative w-full mt-0">
           {/* Pills layer — explicitly behind the heading. */}
           <div className="relative z-0">
-            <PhysicsPills pills={pills} height={height} floorOffset={140} />
+            <PhysicsPills pills={pills} height={height} floorOffset={0} />
           </div>
 
           {/* Heading overlay — transparent, non-interactive so pills can be
