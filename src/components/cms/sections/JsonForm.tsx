@@ -126,13 +126,13 @@ export function JsonForm({
   return (
     <div className="flex flex-col gap-4 min-h-0">
       {/* Description */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs text-amber-700 dark:text-amber-400">
-        <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-border bg-secondary/60 p-3 text-xs text-muted-foreground">
+        <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-foreground" />
         <p className="leading-relaxed">
           Direct JSON editor for the entire site data. Changes here flow into
-          the live draft instantly — click <strong>Save all</strong> in the header
-          to persist. Be careful: malformed structures may break the page until
-          fixed.
+          the live draft instantly — click <strong className="text-foreground">Save all</strong> in the
+          header to persist. Be careful: malformed structures may break the
+          page until fixed.
         </p>
       </div>
 
