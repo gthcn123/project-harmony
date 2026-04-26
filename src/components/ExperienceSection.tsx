@@ -180,20 +180,16 @@ function ExperienceCard({
       onMouseMove={onMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative h-full rounded-[28px] overflow-hidden transition-all duration-500 hover-lift"
+      className="group relative h-full rounded-[28px] overflow-hidden transition-all duration-500 hover-lift bg-card text-card-foreground"
       style={{
-        background:
-          "linear-gradient(160deg, color-mix(in oklab, currentColor 7%, transparent), color-mix(in oklab, currentColor 3%, transparent))",
-        backdropFilter: "blur(14px)",
-        WebkitBackdropFilter: "blur(14px)",
         borderWidth: 1,
         borderStyle: "solid",
         borderColor: hovered
-          ? "color-mix(in oklab, var(--primary) 38%, transparent)"
-          : "color-mix(in oklab, currentColor 12%, transparent)",
+          ? "color-mix(in oklab, var(--primary) 32%, transparent)"
+          : "color-mix(in oklab, var(--primary) 10%, transparent)",
         boxShadow: hovered
-          ? "0 30px 60px -30px color-mix(in oklab, var(--primary) 40%, transparent), 0 0 0 1px color-mix(in oklab, var(--primary) 15%, transparent) inset"
-          : "0 18px 40px -28px color-mix(in oklab, currentColor 60%, transparent)",
+          ? "0 30px 60px -28px color-mix(in oklab, var(--primary) 35%, transparent), 0 8px 24px -16px color-mix(in oklab, var(--primary) 20%, transparent)"
+          : "0 14px 36px -24px color-mix(in oklab, var(--primary) 22%, transparent), 0 2px 8px -4px color-mix(in oklab, var(--primary) 10%, transparent)",
       }}
     >
       {/* Animated gradient border sheen */}
