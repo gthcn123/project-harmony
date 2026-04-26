@@ -984,6 +984,7 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       clearSpawnTimers();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScrollFloor);
       // Detach device sensors (always safe to remove — no-op if not added)
       // and the pointer fallback.
       if (supportsOrientation) window.removeEventListener("deviceorientation", onOrient);
