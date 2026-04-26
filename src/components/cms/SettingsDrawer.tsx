@@ -4,6 +4,7 @@ import {
   Settings2, X, Save, Lock, LogOut, KeyRound, Copy, Check,
   User, Code2, Briefcase, FolderKanban, GraduationCap, Trophy, Languages,
   MessageSquare, Shield, AlertTriangle, Sparkles, Menu, Database, WifiOff,
+  FileJson,
 } from "lucide-react";
 import { DotPulse } from "@/components/ui/skeleton";
 import { motion, AnimatePresence } from "framer-motion";
