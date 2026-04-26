@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Navbar } from "@/components/Navbar";
+
 import { Comments } from "@/components/Comments";
 import { ArrowLeft } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -54,7 +54,6 @@ function CommentsPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
       <section className="pt-32 pb-24 sm:pt-40 sm:pb-32 relative overflow-hidden">
         <div
           ref={blob1}
