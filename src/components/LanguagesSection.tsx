@@ -60,10 +60,23 @@ export function LanguagesSection() {
   return (
     <section
       id="languages"
-      className="py-24 sm:py-32 relative overflow-hidden"
+      className="py-24 sm:py-32 relative"
+      // overflow is intentionally NOT hidden so the physics backdrop can
+      // bleed past the section's bottom edge and float above the next
+      // section's rounded top — keeping the constellation continuous.
+      style={{ position: "relative" }}
     >
       {/* ─── Exclusive animated physics backdrop ─── */}
-      <LanguagesPhysicsBackdrop />
+      {/* Wrapper extends past the bottom edge so orbs visibly cover the
+          seam with the next section. z-index is bumped above the next
+          band's rounded top corner (z-1) without intercepting clicks. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -bottom-24 sm:-bottom-32 overflow-hidden"
+        style={{ zIndex: 2 }}
+      >
+        <LanguagesPhysicsBackdrop />
+      </div>
 
       {/* Subtle vignette so foreground text always stays legible over the
           moving particles, regardless of theme. */}
