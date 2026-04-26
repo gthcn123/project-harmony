@@ -60,7 +60,10 @@ export function LanguagesSection() {
   return (
     <section
       id="languages"
-      className="py-24 sm:py-32 relative overflow-hidden"
+      // Extra bottom padding lifts the list rows further inside the
+      // section so the physics constellation stays visible AROUND them
+      // instead of being eaten by the next band's rounded top edge.
+      className="pt-24 sm:pt-32 pb-40 sm:pb-56 relative overflow-hidden"
     >
       {/* ─── Exclusive animated physics backdrop ─── */}
       <LanguagesPhysicsBackdrop />
@@ -76,7 +79,7 @@ export function LanguagesSection() {
         }}
       />
 
-      <div className="container mx-auto px-6 max-w-7xl relative">
+      <div className="container mx-auto px-6 max-w-7xl relative" style={{ zIndex: 3 }}>
         {/* ───────── Section header ───────── */}
         <Reveal>
           <div className="flex items-center gap-3 mb-4">
@@ -191,7 +194,7 @@ export function LanguagesSection() {
                 </span>
               </div>
 
-              <div className="space-y-1.5 max-h-[420px] overflow-y-auto pr-1 -mr-1 scroll-smooth">
+              <div className="space-y-1.5">
                 {langs.map((l, i) => (
                   <LangRow
                     key={l.name}
@@ -411,10 +414,13 @@ function Gauge({
             strokeDasharray={`${HALF} ${HALF * 2}`}
           />
 
-          {/* Slices */}
+          {/* Slices — strokeWidth is kept CONSTANT to avoid layout/paint
+              shifts that propagated up through the scrolling list and made
+              the whole page jitter on hover. Active state uses only opacity
+              + drop-shadow, neither of which triggers reflow. */}
           {slices.map((s) => {
             const isActive = focusedIndex === s.i;
-            const dim = active !== null && !isActive ? 0.35 : 1;
+            const dim = active !== null && !isActive ? 0.32 : 1;
             return (
               <circle
                 key={s.name}
@@ -423,18 +429,17 @@ function Gauge({
                 r={R}
                 fill="none"
                 stroke={s.color}
-                strokeWidth={isActive ? STROKE + 4 : STROKE}
+                strokeWidth={STROKE}
                 strokeLinecap="butt"
-                // Two-segment dasharray: visible chunk, then the rest (incl. bottom half)
                 strokeDasharray={`${drawn ? s.len : 0} ${HALF * 2}`}
                 strokeDashoffset={-s.offset}
                 style={{
                   opacity: dim,
                   transition:
-                    "stroke-dasharray 1.1s cubic-bezier(0.22,1,0.36,1), stroke-width 0.3s ease, opacity 0.3s ease",
+                    "opacity 0.25s ease, stroke-dasharray 1.1s cubic-bezier(0.22,1,0.36,1)",
                   cursor: "pointer",
                   filter: isActive
-                    ? `drop-shadow(0 0 6px ${s.color})`
+                    ? `drop-shadow(0 0 8px ${s.color})`
                     : "none",
                 }}
                 onMouseEnter={() => setActive(s.i)}
