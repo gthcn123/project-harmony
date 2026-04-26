@@ -357,8 +357,8 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
     // Recompute on scroll too — `getBoundingClientRect` reads here are cheap
     // and ensure the floor stays glued to the next section's top edge even
     // when sticky/parallax content shifts vertical positions.
-    const onScroll = () => buildWalls(sizeRef.current.w, sizeRef.current.h);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const onScrollFloor = () => buildWalls(sizeRef.current.w, sizeRef.current.h);
+    window.addEventListener("scroll", onScrollFloor, { passive: true });
 
     const io = new IntersectionObserver(
       (entries) => {
