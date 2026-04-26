@@ -3,7 +3,7 @@ import { MagneticButton } from "./MagneticButton";
 import { Mail, MessageCircle, Github, Linkedin, MapPin } from "lucide-react";
 import { useSiteData } from "./SiteDataProvider";
 import { useLang } from "./LanguageProvider";
-import { SettingsDrawer } from "@/components/cms/SettingsDrawer";
+
 import { ChevronPattern } from "./Patterns";
 import { PageEndCircle } from "./PageEndCircle";
 
