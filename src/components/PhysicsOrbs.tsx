@@ -56,7 +56,7 @@ export function PhysicsOrbs({
     const seed = () => {
       const orbs: Orb[] = [];
       // Hues anchored around primary blue, with a few warm accents.
-      const palette = [220, 235, 255, 270, 200, 18];
+      const palette = [240, 250, 260, 230, 245, 255];
       for (let i = 0; i < count; i++) {
         const r = 60 + Math.random() * 130;
         orbs.push({
