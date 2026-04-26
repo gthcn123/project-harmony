@@ -140,7 +140,7 @@ export function Hero() {
             return (
               <span
                 key={word}
-                className={`block ${isArabic ? "leading-[1.4] py-1 tracking-normal" : "overflow-hidden"} ${isAccent ? "italic font-normal text-primary" : ""}`}
+                className={`block overflow-hidden ${isAccent ? "italic font-normal text-primary" : ""}`}
               >
                 {chars.map((ch, ci) => (
                   <motion.span
