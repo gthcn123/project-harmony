@@ -191,7 +191,7 @@ export function LanguagesSection() {
                 </span>
               </div>
 
-              <div className="space-y-1.5 max-h-[420px] overflow-y-auto pr-1 -mr-1 scroll-smooth">
+              <div className="space-y-1.5">
                 {langs.map((l, i) => (
                   <LangRow
                     key={l.name}
