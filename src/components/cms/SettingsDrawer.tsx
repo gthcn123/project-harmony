@@ -258,6 +258,7 @@ export function SettingsDrawer() {
       case "achievements": return <AchievementsForm data={draft} onChange={setDraft} />;
       case "languages": return <LanguagesForm data={draft} onChange={setDraft} />;
       case "comments": return <CommentsAdmin password={authedPw} />;
+      case "json": return <JsonForm data={draft} onChange={setDraft} />;
       case "security": return <SecurityForm password={authedPw} />;
       case "danger": return <DangerZone data={draft} onChange={setDraft} />;
     }
