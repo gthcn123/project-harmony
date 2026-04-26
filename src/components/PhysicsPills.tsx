@@ -258,6 +258,34 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
     };
     spawnAllRef.current = spawnAll;
 
+    const computeDynamicFloorOffset = (h: number): number => {
+      // Find the nearest enclosing <section> (or just walk up a few levels)
+      // and measure how far the NEXT sibling section visually intrudes into
+      // the wrap's bottom (e.g. via negative margin "card stack" overlap).
+      // We always want pills to come to rest exactly at the visible edge of
+      // the section below — no matter the page height or content.
+      const wrapRect = wrap.getBoundingClientRect();
+      let node: HTMLElement | null = wrap;
+      let nextSection: Element | null = null;
+      for (let i = 0; i < 6 && node; i++) {
+        const sib = node.nextElementSibling;
+        if (sib) {
+          nextSection = sib;
+          break;
+        }
+        node = node.parentElement;
+      }
+      let intrusion = 0;
+      if (nextSection) {
+        const nextRect = nextSection.getBoundingClientRect();
+        // How many px of the next section sit above the wrap's bottom edge.
+        intrusion = Math.max(0, wrapRect.bottom - nextRect.top);
+      }
+      // Clamp so we never push the floor out of the canvas or above the
+      // heading area.
+      return Math.min(Math.max(floorOffset, intrusion), h - 80);
+    };
+
     const buildWalls = (w: number, h: number) => {
       for (const wallBody of wallsRef.current) Matter.World.remove(engine.world, wallBody);
       const opts = {
@@ -266,7 +294,8 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
         restitution: 0.1,
         render: { visible: false },
       };
-      const floor = Matter.Bodies.rectangle(w / 2, h - floorOffset + WALL_T / 2, w * 2, WALL_T, opts);
+      const dynOffset = computeDynamicFloorOffset(h);
+      const floor = Matter.Bodies.rectangle(w / 2, h - dynOffset + WALL_T / 2, w * 2, WALL_T, opts);
       // Ceiling sits ABOVE the overflow zone so pills are free to enter the
       // dark area visually but still bounded by the page chrome.
       const ceil = Matter.Bodies.rectangle(
@@ -321,6 +350,15 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
       spawnAll();
     });
     ro.observe(wrap);
+    // Also observe the body so any layout change downstream (data-driven
+    // sections expanding/shrinking) re-positions our invisible floor at the
+    // exact top edge of the section that overlaps from below.
+    if (document.body) ro.observe(document.body);
+    // Recompute on scroll too — `getBoundingClientRect` reads here are cheap
+    // and ensure the floor stays glued to the next section's top edge even
+    // when sticky/parallax content shifts vertical positions.
+    const onScrollFloor = () => buildWalls(sizeRef.current.w, sizeRef.current.h);
+    window.addEventListener("scroll", onScrollFloor, { passive: true });
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -946,6 +984,7 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       clearSpawnTimers();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScrollFloor);
       // Detach device sensors (always safe to remove — no-op if not added)
       // and the pointer fallback.
       if (supportsOrientation) window.removeEventListener("deviceorientation", onOrient);
