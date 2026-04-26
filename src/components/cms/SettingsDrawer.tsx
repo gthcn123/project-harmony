@@ -4,6 +4,7 @@ import {
   Settings2, X, Save, Lock, LogOut, KeyRound, Copy, Check,
   User, Code2, Briefcase, FolderKanban, GraduationCap, Trophy, Languages,
   MessageSquare, Shield, AlertTriangle, Sparkles, Menu, Database, WifiOff,
+  FileJson,
 } from "lucide-react";
 import { DotPulse } from "@/components/ui/skeleton";
 import { motion, AnimatePresence } from "framer-motion";
@@ -27,6 +28,7 @@ import { DangerZone } from "./sections/DangerZone";
 import { SecurityForm } from "./sections/SecurityForm";
 import { HeroForm } from "./sections/HeroForm";
 import { NavigationForm } from "./sections/NavigationForm";
+import { JsonForm } from "./sections/JsonForm";
 
 const MAX_LOCAL = 5;
 const LOCAL_LOCK_MS = 60 * 1000;
@@ -42,6 +44,7 @@ const TABS = [
   { id: "achievements", label: "Achievements", icon: Trophy },
   { id: "languages", label: "Languages", icon: Languages },
   { id: "comments", label: "Comments", icon: MessageSquare },
+  { id: "json", label: "Raw JSON", icon: FileJson },
   { id: "security", label: "Security", icon: Shield },
   { id: "danger", label: "Danger", icon: AlertTriangle },
 ] as const;
@@ -255,6 +258,7 @@ export function SettingsDrawer() {
       case "achievements": return <AchievementsForm data={draft} onChange={setDraft} />;
       case "languages": return <LanguagesForm data={draft} onChange={setDraft} />;
       case "comments": return <CommentsAdmin password={authedPw} />;
+      case "json": return <JsonForm data={draft} onChange={setDraft} />;
       case "security": return <SecurityForm password={authedPw} />;
       case "danger": return <DangerZone data={draft} onChange={setDraft} />;
     }

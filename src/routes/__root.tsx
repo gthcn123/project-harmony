@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { PageBoot } from "@/components/PageBoot";
 import { KitsysArrowField } from "@/components/KitsysArrowField";
 import { Navbar } from "@/components/Navbar";
+import { SettingsDrawer } from "@/components/cms/SettingsDrawer";
 
 function NotFoundComponent() {
   return (
@@ -92,6 +93,14 @@ function RootComponent() {
           <HeroArrowBackdrop />
           <AnimatedOutlet />
           <Navbar />
+          {/* Floating admin entry — sits in the top-right corner above
+              all page content. The drawer itself handles authentication. */}
+          <div
+            className="fixed z-[60] top-3 right-3 sm:top-4 sm:right-4 rtl:right-auto rtl:left-3 rtl:sm:left-4"
+            style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+          >
+            <SettingsDrawer />
+          </div>
           <Toaster position="bottom-right" />
         </SiteDataProvider>
       </LanguageProvider>
