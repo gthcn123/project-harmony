@@ -18,15 +18,15 @@ export function ExperienceSection() {
   return (
     <section id="work" className="py-24 sm:py-32 relative overflow-hidden">
       {/* Physics orbs replace the boring grid — soft, lighter-blended, mouse-aware */}
-      <PhysicsOrbs count={9} className="opacity-70 mix-blend-screen dark:opacity-80" />
+      <PhysicsOrbs count={10} className="opacity-90" />
 
-      {/* Soft vignette to keep text legible above the orbs */}
+      {/* Soft top/bottom vignette only — keeps orbs visible in the middle */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, transparent 30%, color-mix(in oklab, var(--background) 55%, transparent) 100%)",
+            "linear-gradient(180deg, color-mix(in oklab, var(--background) 70%, transparent) 0%, transparent 18%, transparent 82%, color-mix(in oklab, var(--background) 70%, transparent) 100%)",
         }}
       />
 
