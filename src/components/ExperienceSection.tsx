@@ -86,24 +86,23 @@ export function ExperienceSection() {
   );
 }
 
-/** Soft drifting orbs + faint conic glow — pure CSS/motion, no geometry lines. */
+/** Airy pastel-blue wash with slow drifting light orbs — matches the sister sections. */
 function AnimatedBackdrop({ reduce }: { reduce: boolean }) {
   const orbs = [
-    { x: "8%", y: "10%", size: 480, mix: 55, delay: 0, dur: 18 },
-    { x: "78%", y: "20%", size: 380, mix: 45, delay: 2, dur: 22 },
-    { x: "20%", y: "75%", size: 420, mix: 40, delay: 4, dur: 26 },
-    { x: "82%", y: "82%", size: 360, mix: 50, delay: 1, dur: 20 },
+    { x: "12%", y: "12%", size: 520, mix: 22, delay: 0, dur: 22 },
+    { x: "82%", y: "18%", size: 440, mix: 18, delay: 3, dur: 26 },
+    { x: "22%", y: "78%", size: 480, mix: 16, delay: 5, dur: 28 },
+    { x: "84%", y: "84%", size: 420, mix: 20, delay: 2, dur: 24 },
   ];
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* faint conic wash */}
+      {/* base wash — very soft primary tint that fades top→bottom */}
       <div
-        className="absolute inset-0 opacity-[0.18]"
+        className="absolute inset-0"
         style={{
           background:
-            "conic-gradient(from 180deg at 50% 50%, transparent 0deg, color-mix(in oklab, var(--primary) 30%, transparent) 90deg, transparent 180deg, color-mix(in oklab, var(--primary) 22%, transparent) 270deg, transparent 360deg)",
-          filter: "blur(60px)",
+            "linear-gradient(180deg, color-mix(in oklab, var(--primary) 8%, transparent) 0%, color-mix(in oklab, var(--primary) 4%, transparent) 45%, transparent 100%)",
         }}
       />
 
@@ -119,8 +118,8 @@ function AnimatedBackdrop({ reduce }: { reduce: boolean }) {
             translateX: "-50%",
             translateY: "-50%",
             background: `radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--primary) ${o.mix}%, transparent), transparent 65%)`,
-            filter: "blur(70px)",
-            opacity: 0.55,
+            filter: "blur(80px)",
+            opacity: 0.7,
           }}
           animate={
             reduce
@@ -139,16 +138,6 @@ function AnimatedBackdrop({ reduce }: { reduce: boolean }) {
           }}
         />
       ))}
-
-      {/* subtle grain via radial dots, very light */}
-      <div
-        className="absolute inset-0 opacity-[0.04] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
-          backgroundSize: "22px 22px",
-        }}
-      />
     </div>
   );
 }
@@ -191,20 +180,16 @@ function ExperienceCard({
       onMouseMove={onMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative h-full rounded-[28px] overflow-hidden transition-all duration-500 hover-lift"
+      className="group relative h-full rounded-[28px] overflow-hidden transition-all duration-500 hover-lift bg-card text-card-foreground"
       style={{
-        background:
-          "linear-gradient(160deg, color-mix(in oklab, currentColor 7%, transparent), color-mix(in oklab, currentColor 3%, transparent))",
-        backdropFilter: "blur(14px)",
-        WebkitBackdropFilter: "blur(14px)",
         borderWidth: 1,
         borderStyle: "solid",
         borderColor: hovered
-          ? "color-mix(in oklab, var(--primary) 38%, transparent)"
-          : "color-mix(in oklab, currentColor 12%, transparent)",
+          ? "color-mix(in oklab, var(--primary) 32%, transparent)"
+          : "color-mix(in oklab, var(--primary) 10%, transparent)",
         boxShadow: hovered
-          ? "0 30px 60px -30px color-mix(in oklab, var(--primary) 40%, transparent), 0 0 0 1px color-mix(in oklab, var(--primary) 15%, transparent) inset"
-          : "0 18px 40px -28px color-mix(in oklab, currentColor 60%, transparent)",
+          ? "0 30px 60px -28px color-mix(in oklab, var(--primary) 35%, transparent), 0 8px 24px -16px color-mix(in oklab, var(--primary) 20%, transparent)"
+          : "0 14px 36px -24px color-mix(in oklab, var(--primary) 22%, transparent), 0 2px 8px -4px color-mix(in oklab, var(--primary) 10%, transparent)",
       }}
     >
       {/* Animated gradient border sheen */}
