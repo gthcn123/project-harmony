@@ -58,19 +58,26 @@ export function SectionBand({
     roundTop ? "rounded-t-[2.5rem] sm:rounded-t-[3.5rem]" : "",
     roundBottom ? "rounded-b-[2.5rem] sm:rounded-b-[3.5rem]" : "",
   ].filter(Boolean).join(" ");
+  // Negative top margin pulls each rounded-top band up so it visually
+  // overlaps the previous band's rounded bottom — creating a layered
+  // "card stack" where every section's tail tucks beneath the next one.
+  const overlapClass = roundTop ? "-mt-10 sm:-mt-16" : "";
   return (
     <div
       id={id}
       data-band={variant}
-      className={`relative isolate noise-overlay overflow-hidden ${variantClasses[variant]} ${radiusClasses} ${className}`}
-      style={
-        roundBottom || roundTop
+      className={`relative isolate noise-overlay overflow-hidden ${variantClasses[variant]} ${radiusClasses} ${overlapClass} ${className}`}
+      style={{
+        // Stack later sections above earlier ones so the overlap is visible
+        // and the rounded top corners sit on top of the previous section.
+        zIndex: roundTop ? 1 : 0,
+        ...(roundBottom || roundTop
           ? {
               boxShadow:
-                "0 30px 60px -40px color-mix(in oklab, currentColor 25%, transparent)",
+                "0 -20px 50px -30px color-mix(in oklab, currentColor 22%, transparent), 0 30px 60px -40px color-mix(in oklab, currentColor 25%, transparent)",
             }
-          : undefined
-      }
+          : {}),
+      }}
     >
       {divider && (
         <div className="absolute top-0 left-0 right-0 section-divider opacity-60" />
