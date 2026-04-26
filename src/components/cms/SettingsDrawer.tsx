@@ -28,6 +28,7 @@ import { DangerZone } from "./sections/DangerZone";
 import { SecurityForm } from "./sections/SecurityForm";
 import { HeroForm } from "./sections/HeroForm";
 import { NavigationForm } from "./sections/NavigationForm";
+import { JsonForm } from "./sections/JsonForm";
 
 const MAX_LOCAL = 5;
 const LOCAL_LOCK_MS = 60 * 1000;
