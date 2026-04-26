@@ -19,6 +19,8 @@ export type PhysicsPill = {
 type Props = {
   pills: PhysicsPill[];
   height?: number;
+  /** Pixels to raise the invisible floor above the container's bottom edge. */
+  floorOffset?: number;
 };
 
 // Kitsys-style 12-variant palette (background / foreground)
@@ -79,7 +81,7 @@ const WALL_T = 80;
 const OVERFLOW_TOP = 280;
 
 export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function PhysicsPills(
-  { pills, height = 720 },
+  { pills, height = 720, floorOffset = 0 },
   ref,
 ) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -264,7 +266,7 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
         restitution: 0.1,
         render: { visible: false },
       };
-      const floor = Matter.Bodies.rectangle(w / 2, h + WALL_T / 2, w * 2, WALL_T, opts);
+      const floor = Matter.Bodies.rectangle(w / 2, h - floorOffset + WALL_T / 2, w * 2, WALL_T, opts);
       // Ceiling sits ABOVE the overflow zone so pills are free to enter the
       // dark area visually but still bounded by the page chrome.
       const ceil = Matter.Bodies.rectangle(
