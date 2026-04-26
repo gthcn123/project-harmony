@@ -4,20 +4,21 @@ import { TrendingUp, TrendingDown, Code2, ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useSiteData } from "./SiteDataProvider";
 import { useLang } from "./LanguageProvider";
+import { LanguagesPhysicsBackdrop } from "./LanguagesPhysicsBackdrop";
 
 /**
- * LanguagesSection — dashboard-style layout inspired by an analytics panel.
+ * LanguagesSection — container-less, dashboard-grade language portfolio.
  *
- * Anatomy (matches reference):
- *  - Top stats row (4 KPI cards) summarizing the language portfolio.
- *  - Center: a half-circle gauge (Total Performance) showing the leading
- *    language's share, with a soft glowing track and a "Details" CTA.
- *  - Right: a stacked list of language "rows" (like team rows) with avatar
- *    initial, name, percentage and a tiny progress sliver.
+ * Layout shift from previous version:
+ *  - Removed the large outer "panel" card. KPI cards, the gauge and the
+ *    language list now float directly on top of an exclusive physics
+ *    backdrop ({@link LanguagesPhysicsBackdrop}). This reads like a real
+ *    dashboard scattered over a living surface, not a single boxed widget.
+ *  - Header keeps the project's editorial typography rhythm.
+ *  - Fully responsive: KPIs collapse 4→2 on mobile, gauge + list stack.
  *
  * Hover any row → the gauge + KPI focus on that language.
- * Fully RTL-safe, theme-aware (uses oklch tokens), and respects
- * prefers-reduced-motion.
+ * Fully RTL-safe, theme-aware (oklch tokens), respects prefers-reduced-motion.
  */
 export function LanguagesSection() {
   const { data } = useSiteData();
@@ -54,27 +55,29 @@ export function LanguagesSection() {
   const topShare = top ? Math.round((top.percent / total) * 100) : 0;
   const diversity = Math.round(
     100 - ((top?.percent ?? 0) / total) * 100,
-  ); // how spread the portfolio is
+  );
 
   return (
     <section
       id="languages"
       className="py-24 sm:py-32 relative overflow-hidden"
     >
-      {/* Soft brand glows */}
+      {/* ─── Exclusive animated physics backdrop ─── */}
+      <LanguagesPhysicsBackdrop />
+
+      {/* Subtle vignette so foreground text always stays legible over the
+          moving particles, regardless of theme. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 -left-32 rtl:left-auto rtl:-right-32 h-[420px] w-[420px] rounded-full opacity-[0.18] blur-3xl"
-        style={{ background: "color-mix(in oklab, var(--primary) 60%, transparent)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-40 -right-32 rtl:right-auto rtl:-left-32 h-[460px] w-[460px] rounded-full opacity-[0.14] blur-3xl"
-        style={{ background: "color-mix(in oklab, var(--primary-glow) 55%, transparent)" }}
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 30%, color-mix(in oklab, var(--background) 55%, transparent) 100%)",
+        }}
       />
 
       <div className="container mx-auto px-6 max-w-7xl relative">
-        {/* ───────── Section header (kept on-brand) ───────── */}
+        {/* ───────── Section header ───────── */}
         <Reveal>
           <div className="flex items-center gap-3 mb-4">
             <span
@@ -86,170 +89,165 @@ export function LanguagesSection() {
               / 06 — {t("Languages", "اللغات")}
             </p>
           </div>
-          <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.95] max-w-4xl">
+          <h2 className="font-display text-[2.6rem] leading-[1] sm:text-6xl lg:text-7xl tracking-[-0.04em] max-w-4xl">
             {t("Fluent in ", "أتحدث ")}
             <span className="italic gradient-text-primary">
               {t("many tongues.", "لغات عديدة.")}
             </span>
           </h2>
-          <p className="mt-5 text-base sm:text-lg opacity-65 max-w-2xl leading-relaxed">
+          <p className="mt-5 text-sm sm:text-base lg:text-lg opacity-65 max-w-2xl leading-relaxed">
             {t(
-              "A live dashboard of the programming languages I reach for most — measured by where my hours actually go.",
-              "لوحة حية تستعرض لغات البرمجة التي أعتمد عليها يوميًا — مرتبطة بحجم الوقت الفعلي الذي أقضيه في كلٍ منها.",
+              "A live constellation of the programming languages I reach for most — measured by where my hours actually go.",
+              "كوكبة حية تستعرض لغات البرمجة التي أعتمد عليها يوميًا — مرتبطة بحجم الوقت الفعلي الذي أقضيه في كلٍ منها.",
             )}
           </p>
         </Reveal>
 
-        {/* ───────── Dashboard panel ───────── */}
+        {/* ───────── Floating KPI row (no outer container) ───────── */}
         <Reveal delay={0.05}>
-          <div
-            className="mt-12 sm:mt-16 rounded-[28px] p-5 sm:p-8 lg:p-10 relative overflow-hidden"
-            style={{
-              background:
-                "color-mix(in oklab, var(--card) 92%, var(--primary) 4%)",
-              border:
-                "1px solid color-mix(in oklab, var(--primary) 12%, var(--border))",
-              boxShadow:
-                "0 30px 80px -40px color-mix(in oklab, var(--primary) 35%, transparent), inset 0 1px 0 color-mix(in oklab, var(--background) 60%, transparent)",
-            }}
-          >
-            {/* faint inner grid */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-[0.5]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-                maskImage:
-                  "radial-gradient(ellipse at center, black 40%, transparent 80%)",
-              }}
+          <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <KpiCard
+              label={t("Languages", "اللغات")}
+              value={breadth.toString()}
+              hint={t("In rotation", "قيد الاستخدام")}
+              trend="up"
+              delta="+2"
             />
-
-            {/* ─── Top KPI row ─── */}
-            <div className="relative grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <KpiCard
-                label={t("Languages", "اللغات")}
-                value={breadth.toString()}
-                hint={t("In rotation", "قيد الاستخدام")}
-                trend="up"
-                delta="+2"
-              />
-              <KpiCard
-                label={t("Top language", "الأبرز")}
-                value={`${topShare}%`}
-                hint={top?.name ?? "—"}
-                trend="up"
-                delta={`${topShare}%`}
-              />
-              <KpiCard
-                label={t("Diversity", "التنوّع")}
-                value={`${diversity}%`}
-                hint={t("Portfolio spread", "اتساع المحفظة")}
-                trend={diversity > 70 ? "up" : "down"}
-                delta={diversity > 70 ? "+8%" : "-4%"}
-              />
-              <KpiCard
-                label={t("Focus", "التركيز")}
-                value={focused?.name ?? "—"}
-                hint={`${focused?.percent ?? 0}% ${t("share", "حصة")}`}
-                trend="up"
-                delta={`${focused?.percent ?? 0}%`}
-                accent
-              />
-            </div>
-
-            {/* ─── Main grid: chart + list ─── */}
-            <div className="relative mt-6 sm:mt-8 grid lg:grid-cols-12 gap-5 sm:gap-6">
-              {/* Chart card */}
-              <div
-                className="lg:col-span-7 rounded-2xl p-5 sm:p-7 relative overflow-hidden"
-                style={{
-                  background:
-                    "color-mix(in oklab, var(--background) 70%, transparent)",
-                  border:
-                    "1px solid color-mix(in oklab, var(--foreground) 8%, transparent)",
-                }}
-              >
-                <div className="flex items-start justify-between gap-3 mb-2">
-                  <div>
-                    <h3 className="font-display text-lg sm:text-xl tracking-tight">
-                      {t("Language Performance", "أداء اللغات")}
-                    </h3>
-                    <p className="text-xs opacity-60 mt-1">
-                      {t("Share of weekly coding time", "حصة وقت البرمجة الأسبوعي")}
-                    </p>
-                  </div>
-                  <span
-                    className="text-[10px] uppercase tracking-[0.22em] font-mono px-2.5 py-1 rounded-full"
-                    style={{
-                      background:
-                        "color-mix(in oklab, var(--primary) 14%, transparent)",
-                      color:
-                        "color-mix(in oklab, var(--primary) 90%, var(--foreground))",
-                      border:
-                        "1px solid color-mix(in oklab, var(--primary) 28%, transparent)",
-                    }}
-                  >
-                    {t("Live", "مباشر")}
-                  </span>
-                </div>
-
-                <Gauge
-                  langs={langs}
-                  total={total}
-                  colorFor={colorFor}
-                  active={active}
-                  setActive={setActive}
-                  reduce={!!reduce}
-                  centerHint={t("of total", "من الإجمالي")}
-                  ctaLabel={t("View Details", "عرض التفاصيل")}
-                  rtl={uiLang === "ar"}
-                />
-              </div>
-
-              {/* List card */}
-              <div
-                className="lg:col-span-5 rounded-2xl p-4 sm:p-5 relative"
-                style={{
-                  background:
-                    "color-mix(in oklab, var(--background) 70%, transparent)",
-                  border:
-                    "1px solid color-mix(in oklab, var(--foreground) 8%, transparent)",
-                }}
-              >
-                <div className="flex items-center justify-between px-2 mb-3">
-                  <h3 className="font-display text-base sm:text-lg tracking-tight">
-                    {t("Language List", "قائمة اللغات")}
-                  </h3>
-                  <span className="text-[10px] uppercase tracking-[0.22em] opacity-55 font-mono">
-                    {breadth} {t("items", "عنصر")}
-                  </span>
-                </div>
-
-                <div className="space-y-1.5 max-h-[420px] overflow-y-auto pr-1 -mr-1 scroll-smooth">
-                  {langs.map((l, i) => (
-                    <LangRow
-                      key={l.name}
-                      index={i}
-                      name={l.name}
-                      percent={l.percent}
-                      color={colorFor(i, langs.length)}
-                      isActive={focusedIndex === i}
-                      onHover={() => setActive(i)}
-                      onLeave={() => setActive(null)}
-                      reduce={!!reduce}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
+            <KpiCard
+              label={t("Top language", "الأبرز")}
+              value={`${topShare}%`}
+              hint={top?.name ?? "—"}
+              trend="up"
+              delta={`${topShare}%`}
+            />
+            <KpiCard
+              label={t("Diversity", "التنوّع")}
+              value={`${diversity}%`}
+              hint={t("Portfolio spread", "اتساع المحفظة")}
+              trend={diversity > 70 ? "up" : "down"}
+              delta={diversity > 70 ? "+8%" : "-4%"}
+            />
+            <KpiCard
+              label={t("Focus", "التركيز")}
+              value={focused?.name ?? "—"}
+              hint={`${focused?.percent ?? 0}% ${t("share", "حصة")}`}
+              trend="up"
+              delta={`${focused?.percent ?? 0}%`}
+              accent
+            />
           </div>
         </Reveal>
+
+        {/* ───────── Floating chart + list (each its own glass tile) ───────── */}
+        <div className="mt-6 sm:mt-8 grid lg:grid-cols-12 gap-5 sm:gap-6">
+          <Reveal delay={0.08} className="lg:col-span-7">
+            <FloatingTile>
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl tracking-tight">
+                    {t("Language Performance", "أداء اللغات")}
+                  </h3>
+                  <p className="text-xs opacity-60 mt-1">
+                    {t("Share of weekly coding time", "حصة وقت البرمجة الأسبوعي")}
+                  </p>
+                </div>
+                <span
+                  className="text-[10px] uppercase tracking-[0.22em] font-mono px-2.5 py-1 rounded-full whitespace-nowrap"
+                  style={{
+                    background:
+                      "color-mix(in oklab, var(--primary) 14%, transparent)",
+                    color:
+                      "color-mix(in oklab, var(--primary) 90%, var(--foreground))",
+                    border:
+                      "1px solid color-mix(in oklab, var(--primary) 28%, transparent)",
+                  }}
+                >
+                  {t("Live", "مباشر")}
+                </span>
+              </div>
+
+              <Gauge
+                langs={langs}
+                total={total}
+                colorFor={colorFor}
+                active={active}
+                setActive={setActive}
+                reduce={!!reduce}
+                centerHint={t("of total", "من الإجمالي")}
+                ctaLabel={t("View Details", "عرض التفاصيل")}
+                rtl={uiLang === "ar"}
+              />
+            </FloatingTile>
+          </Reveal>
+
+          <Reveal delay={0.12} className="lg:col-span-5">
+            <FloatingTile padding="sm">
+              <div className="flex items-center justify-between px-2 mb-3">
+                <h3 className="font-display text-base sm:text-lg tracking-tight">
+                  {t("Language List", "قائمة اللغات")}
+                </h3>
+                <span className="text-[10px] uppercase tracking-[0.22em] opacity-55 font-mono">
+                  {breadth} {t("items", "عنصر")}
+                </span>
+              </div>
+
+              <div className="space-y-1.5 max-h-[420px] overflow-y-auto pr-1 -mr-1 scroll-smooth">
+                {langs.map((l, i) => (
+                  <LangRow
+                    key={l.name}
+                    index={i}
+                    name={l.name}
+                    percent={l.percent}
+                    color={colorFor(i, langs.length)}
+                    isActive={focusedIndex === i}
+                    onHover={() => setActive(i)}
+                    onLeave={() => setActive(null)}
+                    reduce={!!reduce}
+                  />
+                ))}
+              </div>
+            </FloatingTile>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
 }
+
+/* ─────────────────────────── Floating Tile ─────────────────────────── */
+
+/**
+ * A translucent, glass-like wrapper used by the chart and the list. It is
+ * deliberately lightweight (no thick borders) so the physics backdrop reads
+ * through it, while still keeping content legible.
+ */
+function FloatingTile({
+  children,
+  padding = "md",
+}: {
+  children: React.ReactNode;
+  padding?: "sm" | "md";
+}) {
+  const pad = padding === "sm" ? "p-4 sm:p-5" : "p-5 sm:p-7";
+  return (
+    <div
+      className={`relative rounded-2xl ${pad} h-full`}
+      style={{
+        background:
+          "color-mix(in oklab, var(--background) 62%, transparent)",
+        border:
+          "1px solid color-mix(in oklab, var(--foreground) 8%, transparent)",
+        backdropFilter: "blur(14px) saturate(120%)",
+        WebkitBackdropFilter: "blur(14px) saturate(120%)",
+        boxShadow:
+          "0 30px 80px -50px color-mix(in oklab, var(--primary) 30%, transparent)",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 
 /* ─────────────────────────── KPI Card ─────────────────────────── */
 
