@@ -259,31 +259,57 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
     spawnAllRef.current = spawnAll;
 
     const computeDynamicFloorOffset = (h: number): number => {
-      // Find the nearest enclosing <section> (or just walk up a few levels)
-      // and measure how far the NEXT sibling section visually intrudes into
-      // the wrap's bottom (e.g. via negative margin "card stack" overlap).
-      // We always want pills to come to rest exactly at the visible edge of
-      // the section below — no matter the page height or content.
+      // Strategy: locate the closest enclosing <section>, then walk forward
+      // through its DOM siblings until we find the next page-level <section>
+      // (or a wrapper that contains one). Measure how many pixels of that
+      // next section currently overlap our wrap's bottom edge — that's the
+      // intrusion we must keep clear of.
       const wrapRect = wrap.getBoundingClientRect();
-      let node: HTMLElement | null = wrap;
-      let nextSection: Element | null = null;
-      for (let i = 0; i < 6 && node; i++) {
-        const sib = node.nextElementSibling;
-        if (sib) {
-          nextSection = sib;
+      const ownSection = wrap.closest("section") as HTMLElement | null;
+      if (!ownSection) return floorOffset;
+
+      // Find the very next sibling that is itself a <section> or contains one.
+      let nextSection: HTMLElement | null = null;
+      let cursor: Element | null = ownSection.nextElementSibling;
+      while (cursor) {
+        if (cursor.tagName === "SECTION") {
+          nextSection = cursor as HTMLElement;
           break;
         }
-        node = node.parentElement;
+        const inner = cursor.querySelector("section");
+        if (inner) {
+          nextSection = inner as HTMLElement;
+          break;
+        }
+        cursor = cursor.nextElementSibling;
       }
+      // Also handle the SectionBand wrapper case: ownSection's PARENT may be
+      // a band <div>, and the next page section sits as the parent's next
+      // sibling. Walk up one level if we didn't find anything yet.
+      if (!nextSection && ownSection.parentElement) {
+        let parentCursor: Element | null = ownSection.parentElement.nextElementSibling;
+        while (parentCursor) {
+          if (parentCursor.tagName === "SECTION") {
+            nextSection = parentCursor as HTMLElement;
+            break;
+          }
+          const inner = parentCursor.querySelector("section");
+          if (inner) {
+            nextSection = inner as HTMLElement;
+            break;
+          }
+          parentCursor = parentCursor.nextElementSibling;
+        }
+      }
+
       let intrusion = 0;
       if (nextSection) {
         const nextRect = nextSection.getBoundingClientRect();
-        // How many px of the next section sit above the wrap's bottom edge.
         intrusion = Math.max(0, wrapRect.bottom - nextRect.top);
       }
-      // Clamp so we never push the floor out of the canvas or above the
-      // heading area.
-      return Math.min(Math.max(floorOffset, intrusion), h - 80);
+      // Clamp so the floor never lifts above the heading area (keep at least
+      // ~40% of the section as drop space) and never goes below the wrap.
+      return Math.min(Math.max(floorOffset, intrusion), Math.max(0, h * 0.6));
     };
 
     const buildWalls = (w: number, h: number) => {
