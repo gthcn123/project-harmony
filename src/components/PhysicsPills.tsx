@@ -266,7 +266,7 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
         restitution: 0.1,
         render: { visible: false },
       };
-      const floor = Matter.Bodies.rectangle(w / 2, h + WALL_T / 2, w * 2, WALL_T, opts);
+      const floor = Matter.Bodies.rectangle(w / 2, h - floorOffset + WALL_T / 2, w * 2, WALL_T, opts);
       // Ceiling sits ABOVE the overflow zone so pills are free to enter the
       // dark area visually but still bounded by the page chrome.
       const ceil = Matter.Bodies.rectangle(
