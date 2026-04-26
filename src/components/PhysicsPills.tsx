@@ -19,6 +19,8 @@ export type PhysicsPill = {
 type Props = {
   pills: PhysicsPill[];
   height?: number;
+  /** Pixels to raise the invisible floor above the container's bottom edge. */
+  floorOffset?: number;
 };
 
 // Kitsys-style 12-variant palette (background / foreground)
