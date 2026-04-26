@@ -54,6 +54,13 @@ function Index() {
         <AboutSection />
       </SectionBand>
 
+      {/* Languages — moved above Skills. Uses an inverted-theme band so it
+          reads as a "negative" of the surrounding sections (dark in light
+          mode, light in dark mode). */}
+      <SectionBand variant="dark" pattern="grid-dots" divider roundTop roundBottom>
+        <LanguagesSection />
+      </SectionBand>
+
       <SectionBand variant="surface" pattern="grid-dots" divider roundTop roundBottom>
         <SkillsSection />
       </SectionBand>
@@ -64,12 +71,6 @@ function Index() {
 
       <SectionBand variant="soft" pattern="aurora" divider roundTop roundBottom>
         <ProjectsSection />
-      </SectionBand>
-
-      {/* Languages — palette pie + bars, soft band keeps it airy between
-          the dark Achievements and the GitHub activity layer. */}
-      <SectionBand variant="light" pattern="grid-dots" divider roundTop roundBottom>
-        <LanguagesSection />
       </SectionBand>
 
       {/* Signature inverted band — pure black in light, pure white in dark. */}
