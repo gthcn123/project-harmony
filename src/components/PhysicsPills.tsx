@@ -350,6 +350,15 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
       spawnAll();
     });
     ro.observe(wrap);
+    // Also observe the body so any layout change downstream (data-driven
+    // sections expanding/shrinking) re-positions our invisible floor at the
+    // exact top edge of the section that overlaps from below.
+    if (document.body) ro.observe(document.body);
+    // Recompute on scroll too — `getBoundingClientRect` reads here are cheap
+    // and ensure the floor stays glued to the next section's top edge even
+    // when sticky/parallax content shifts vertical positions.
+    const onScroll = () => buildWalls(sizeRef.current.w, sizeRef.current.h);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     const io = new IntersectionObserver(
       (entries) => {
