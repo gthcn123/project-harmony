@@ -132,8 +132,11 @@ export function Hero() {
           className="font-display text-[clamp(2.8rem,9vw,8.5rem)] leading-[0.92] tracking-[-0.045em] will-change-transform"
         >
           {heroWords.map((word, wi) => {
-            const chars = Array.from(word);
             const isAccent = wi === 1;
+            // For Arabic we MUST NOT split into characters — letters must
+            // join. Detect Arabic and animate as a whole word instead.
+            const isArabic = /[\u0600-\u06FF]/.test(word);
+            const chars = isArabic ? [word] : Array.from(word);
             return (
               <span
                 key={word}
@@ -161,7 +164,7 @@ export function Hero() {
                             stiffness: 260,
                             damping: 22,
                             mass: 0.7,
-                            delay: 0.3 + wi * 0.14 + ci * 0.025,
+                            delay: 0.3 + wi * 0.14 + (isArabic ? 0 : ci * 0.025),
                           }
                     }
                     style={{ transformOrigin: "50% 100%" }}
