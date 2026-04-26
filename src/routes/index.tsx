@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Navbar } from "@/components/Navbar";
+
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { AboutSection } from "@/components/AboutSection";
@@ -42,7 +42,6 @@ function Index() {
   return (
     <div className="relative z-[2] min-h-screen text-foreground">
       <ScrollProgress />
-      <Navbar />
       {/* Hero keeps default background to anchor the page */}
       <Hero />
       <Marquee items={tagsEn} itemsAr={tagsAr} key={lang} />

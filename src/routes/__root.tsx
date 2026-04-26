@@ -9,6 +9,7 @@ import { SiteDataProvider } from "@/components/SiteDataProvider";
 import { useEffect, useState } from "react";
 import { PageBoot } from "@/components/PageBoot";
 import { KitsysArrowField } from "@/components/KitsysArrowField";
+import { Navbar } from "@/components/Navbar";
 
 function NotFoundComponent() {
   return (
@@ -90,6 +91,7 @@ function RootComponent() {
           <PageBoot />
           <HeroArrowBackdrop />
           <AnimatedOutlet />
+          <Navbar />
           <Toaster position="bottom-right" />
         </SiteDataProvider>
       </LanguageProvider>
