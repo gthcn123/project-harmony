@@ -81,7 +81,7 @@ const WALL_T = 80;
 const OVERFLOW_TOP = 280;
 
 export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function PhysicsPills(
-  { pills, height = 720 },
+  { pills, height = 720, floorOffset = 0 },
   ref,
 ) {
   const wrapRef = useRef<HTMLDivElement>(null);
