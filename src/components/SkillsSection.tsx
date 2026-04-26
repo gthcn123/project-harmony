@@ -18,15 +18,13 @@ export function SkillsSection() {
   const [height, setHeight] = useState(900);
   useEffect(() => {
     const onResize = () => {
+      // Taller field — pills get more room to fall and bounce. Scales with
+      // viewport so it stays generous on mobile and dramatic on desktop.
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const isMobile = w < 640;
-      // The previous mobile floor (680px) made the physics field too tall,
-      // so pills drifted into the next overlapped section. Tighten the field
-      // on small screens while keeping the dramatic desktop feel.
-      const fluid = isMobile
-        ? Math.round(Math.max(520, Math.min(620, h * 0.72, w * 0.42 + 420)))
-        : Math.round(Math.max(640, Math.min(980, h * 0.9, w * 0.68 + 320)));
+      const fluid = Math.round(
+        Math.max(680, Math.min(1100, h * 0.95, w * 0.7 + 360)),
+      );
       setHeight(fluid);
     };
     onResize();
@@ -37,7 +35,8 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative pt-0 pb-6 sm:pb-10 mb-0 overflow-hidden"
+      className="relative pt-0 pb-0 mb-0"
+      style={{ overflow: "visible" }}
     >
       {/* Soft accent backdrop matching the hero blobs. */}
       <div className="pointer-events-none absolute inset-0 -z-10">

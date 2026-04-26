@@ -68,7 +68,7 @@ function Index() {
 
       {/* Languages — palette pie + bars, soft band keeps it airy between
           the dark Achievements and the GitHub activity layer. */}
-      <SectionBand variant="light" pattern="none" divider roundTop roundBottom>
+      <SectionBand variant="light" pattern="grid-dots" divider roundTop roundBottom>
         <LanguagesSection />
       </SectionBand>
 
