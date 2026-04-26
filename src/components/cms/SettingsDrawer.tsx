@@ -44,6 +44,7 @@ const TABS = [
   { id: "achievements", label: "Achievements", icon: Trophy },
   { id: "languages", label: "Languages", icon: Languages },
   { id: "comments", label: "Comments", icon: MessageSquare },
+  { id: "json", label: "Raw JSON", icon: FileJson },
   { id: "security", label: "Security", icon: Shield },
   { id: "danger", label: "Danger", icon: AlertTriangle },
 ] as const;
