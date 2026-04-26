@@ -694,3 +694,34 @@
     }
   }
 }
+
+/* Experience cards — animated conic border + fade-up highlights */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes experience-rotate {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes experience-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="experience-rotate"],
+  [style*="experience-fade-up"] {
+    animation: none !important;
+  }
+}
