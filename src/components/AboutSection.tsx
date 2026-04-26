@@ -31,8 +31,10 @@ function PhysicsHeading({
   const reduce = useReducedMotion();
 
   const renderChars = (text: string, baseDelay: number, accentClass = "") => {
-    const chars = Array.from(text);
-    return chars.map((ch, i) => (
+    // Arabic letters MUST stay joined — splitting per-character breaks shaping.
+    const isArabic = /[\u0600-\u06FF]/.test(text);
+    const parts = isArabic ? [text] : Array.from(text);
+    return parts.map((ch, i) => (
       <motion.span
         key={`${baseDelay}-${i}`}
         className={`inline-block ${accentClass}`}
@@ -51,7 +53,7 @@ function PhysicsHeading({
           stiffness: 320,
           damping: 22,
           mass: 0.6,
-          delay: baseDelay + i * 0.025,
+          delay: baseDelay + (isArabic ? 0 : i * 0.025),
         }}
         style={{ transformOrigin: "50% 100%" }}
       >
