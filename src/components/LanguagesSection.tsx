@@ -89,7 +89,7 @@ export function LanguagesSection() {
         }}
       />
 
-      <div className="container mx-auto px-6 max-w-7xl relative">
+      <div className="container mx-auto px-6 max-w-7xl relative" style={{ zIndex: 3 }}>
         {/* ───────── Section header ───────── */}
         <Reveal>
           <div className="flex items-center gap-3 mb-4">
