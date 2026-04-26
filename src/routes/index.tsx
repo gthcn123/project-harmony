@@ -9,6 +9,7 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { AchievementsSection } from "@/components/AchievementsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { GithubActivitySection } from "@/components/GithubActivitySection";
+import { LanguagesSection } from "@/components/LanguagesSection";
 import { SectionBand } from "@/components/SectionBand";
 import { useSiteData } from "@/components/SiteDataProvider";
 import { useLang } from "@/components/LanguageProvider";
@@ -63,6 +64,12 @@ function Index() {
 
       <SectionBand variant="soft" pattern="aurora" divider roundTop roundBottom>
         <ProjectsSection />
+      </SectionBand>
+
+      {/* Languages — palette pie + bars, soft band keeps it airy between
+          the dark Achievements and the GitHub activity layer. */}
+      <SectionBand variant="light" pattern="grid-dots" divider roundTop roundBottom>
+        <LanguagesSection />
       </SectionBand>
 
       {/* Signature inverted band — pure black in light, pure white in dark. */}
