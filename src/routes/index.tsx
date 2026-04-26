@@ -57,7 +57,7 @@ function Index() {
         <SkillsSection />
       </SectionBand>
 
-      <SectionBand variant="dark" pattern="grid-fine" divider roundTop roundBottom>
+      <SectionBand variant="dark" pattern="none" divider roundTop roundBottom>
         <ExperienceSection />
       </SectionBand>
 
