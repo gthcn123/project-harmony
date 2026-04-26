@@ -334,6 +334,14 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    /* Italic glyphs lean past their box and get clipped by background-clip:text.
+       Inline-block + small horizontal padding + a touch of leading room
+       prevents the last/first letter from being cut off. */
+    display: inline-block;
+    padding-inline: 0.12em;
+    padding-block: 0.05em;
+    margin-inline: -0.12em;
+    line-height: 1.05;
   }
   .hairline { border-color: var(--hairline); }
   .surface-1 { background-color: var(--surface-1); }
