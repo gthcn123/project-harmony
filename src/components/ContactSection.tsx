@@ -83,7 +83,6 @@ export function ContactSection() {
         <div className="flex flex-wrap gap-4 justify-between items-center text-xs border-t pt-4"
           style={{ borderColor: "color-mix(in oklab, currentColor 12%, transparent)" }}>
           <span className="opacity-60">© {new Date().getFullYear()} {p.name}</span>
-          <SettingsDrawer />
           <span className="opacity-60">{t("Built with care · Sana'a, YE", "صُنع بعناية · صنعاء، اليمن")}</span>
         </div>
       </div>

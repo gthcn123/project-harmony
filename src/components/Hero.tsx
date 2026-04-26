@@ -72,7 +72,7 @@ export function Hero() {
   };
 
   return (
-    <section id="top" className="relative min-h-screen pt-32 pb-24 overflow-hidden">
+    <section id="top" className="relative min-h-screen pt-12 sm:pt-16 pb-24 overflow-hidden">
       {/* Toned-down dot pattern for subtle texture */}
       <DotPattern className="absolute inset-0 -z-10 opacity-40">
         <div className="h-full w-full" />
