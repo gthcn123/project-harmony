@@ -117,29 +117,32 @@
   --pill-4: oklch(0.78 0.12 270);
   --pill-5: oklch(0.62 0.2 258);
   --pill-6: oklch(0.93 0.04 255);
-  /* Alternating section bands (light mode).
-     Light/surface/soft are now subtle linear gradients tinted with the
-     brand primary so white surfaces never feel flat — they read as a
-     premium paper finish washed with our indigo identity. */
-  --band-light: linear-gradient(180deg,
-    oklch(0.99 0.006 258) 0%,
-    oklch(0.97 0.018 265) 55%,
-    oklch(0.955 0.03 268) 100%);
+  /* Alternating section bands (light mode). Solid tokens here; section
+     gradients are layered on top via SectionBand for proper Tailwind support. */
+  --band-light: oklch(0.985 0.006 258);
   --band-light-foreground: oklch(0.145 0.025 260);
   --band-dark: oklch(0.105 0.022 268);
   --band-dark-foreground: oklch(0.985 0.004 255);
   --band-primary: oklch(0.42 0.22 268);
   --band-primary-foreground: oklch(0.99 0.005 240);
-  /* Light-mode extended bands: cool surface wash + indigo soft wash */
-  --band-surface: linear-gradient(180deg,
-    oklch(0.985 0.008 255) 0%,
-    oklch(0.96 0.022 265) 50%,
-    oklch(0.94 0.035 268) 100%);
+  --band-surface: oklch(0.965 0.014 262);
   --band-surface-foreground: oklch(0.16 0.025 260);
-  --band-soft: linear-gradient(180deg,
-    oklch(0.96 0.025 265) 0%,
-    oklch(0.93 0.05 268) 100%);
+  --band-soft: oklch(0.94 0.03 266);
   --band-soft-foreground: oklch(0.18 0.04 265);
+  /* Brand-tinted linear gradients painted on top of the band base color so
+     white sections feel like premium paper washed with our identity. The
+     dark token versions stay subtle to preserve contrast. */
+  --band-gradient-light: linear-gradient(180deg,
+    oklch(0.995 0.004 258 / 0) 0%,
+    oklch(0.96 0.025 268 / 0.55) 55%,
+    oklch(0.93 0.045 268 / 0.7) 100%);
+  --band-gradient-surface: linear-gradient(180deg,
+    oklch(0.99 0.008 258 / 0) 0%,
+    oklch(0.95 0.03 265 / 0.6) 60%,
+    oklch(0.92 0.05 268 / 0.75) 100%);
+  --band-gradient-soft: linear-gradient(180deg,
+    oklch(0.97 0.025 265 / 0.4) 0%,
+    oklch(0.92 0.06 268 / 0.7) 100%);
   --gradient-hero: radial-gradient(ellipse at top, oklch(0.95 0.05 268 / 0.5), transparent 60%);
   --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
   --gradient-mesh: radial-gradient(at 20% 20%, oklch(0.92 0.06 268 / 0.4) 0px, transparent 50%),
