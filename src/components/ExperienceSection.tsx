@@ -5,10 +5,9 @@ import { useRef, useState, type MouseEvent } from "react";
 import { Building2, MapPin, CalendarDays, Sparkles, ArrowUpRight } from "lucide-react";
 
 /**
- * Experience section — mirrors the visual structure of `ProjectsSection`
- * (same ChevronPattern background + card anatomy) but inverts the theme:
- * dark surfaces against a primary-tinted dark backdrop, so the two sections
- * read as a yin/yang pair instead of looking identical.
+ * Experience section — dark inverted timeline. Wrapped by SectionBand
+ * (variant="dark") which provides the surface; this component focuses on
+ * content rhythm and card anatomy.
  */
 export function ExperienceSection() {
   const { data } = useSiteData();
@@ -25,16 +24,16 @@ export function ExperienceSection() {
   return (
     <section
       id="work"
-      className="py-24 sm:py-32 relative overflow-hidden bg-foreground text-background"
+      className="py-24 sm:py-32 relative overflow-hidden"
     >
       <div className="container mx-auto px-6 max-w-7xl relative">
         <Reveal>
           <p className="text-xs uppercase tracking-[0.25em] opacity-60 mb-4">
             / 03 — {t("Experience", "الخبرة")}
           </p>
-          <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.92] max-w-4xl">
+          <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.05em] leading-[0.88] max-w-4xl">
             {t("Where I've ", "أين قضيت ")}
-            <span className="italic gradient-text-primary">
+            <span className="italic gradient-text-primary -ms-[0.08em]">
               {t("put in the hours.", "ساعات العمل.")}
             </span>
           </h2>
