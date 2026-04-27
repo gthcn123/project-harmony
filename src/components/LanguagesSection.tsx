@@ -174,7 +174,13 @@ function Gauge({
     <div className="relative">
       <div
         className="relative mx-auto"
-        style={{ width: "100%", maxWidth: SIZE, aspectRatio: `${SIZE} / ${SIZE / 2 + 60}` }}
+        style={{
+          width: "100%",
+          maxWidth: SIZE,
+          // Reserve room for the half-circle PLUS the endpoint labels and a
+          // touch of padding so 0% / 100% are never clipped on any viewport.
+          aspectRatio: `${SIZE} / ${SIZE / 2 + 56}`,
+        }}
       >
         {/* Halo behind gauge */}
         <div
@@ -190,19 +196,17 @@ function Gauge({
 
         <svg
           ref={ref}
-          viewBox={`0 0 ${SIZE} ${SIZE / 2 + 24}`}
+          // Wider viewBox padding (left/right + bottom) so the rounded
+          // strokeLinecap of the track + endpoint labels never get clipped.
+          viewBox={`-12 0 ${SIZE + 24} ${SIZE / 2 + 40}`}
           width="100%"
           height="100%"
           className="relative block"
           style={{
             transform: "rotate(180deg) scaleX(-1)",
-            // Mobile smoothness: avoid expensive filter recompute on scroll
-            // by promoting to its own layer. willChange on transform tells
-            // the compositor to keep the layer stable across scroll frames.
             willChange: "transform",
-            // Allow vertical scroll gestures to pass through the gauge on
-            // touch — prevents the chart from "catching" quick swipes.
             touchAction: "pan-y",
+            overflow: "visible",
           }}
         >
           {/* Track */}
@@ -249,16 +253,26 @@ function Gauge({
           })}
         </svg>
 
-        {/* Endpoint labels */}
+        {/* Endpoint labels — anchored to the SVG's bottom edge so they stay
+            on screen at every viewport. Using percentages keeps them aligned
+            with the actual arc tips (which now have rounded caps). */}
         <span
-          className="absolute bottom-12 sm:bottom-10 text-[10px] uppercase tracking-[0.22em] opacity-50 font-mono"
-          style={{ left: rtl ? "auto" : 0, right: rtl ? 0 : "auto" }}
+          className="absolute text-[10px] uppercase tracking-[0.22em] opacity-60 font-mono tabular-nums"
+          style={{
+            bottom: "8%",
+            left: rtl ? "auto" : "1%",
+            right: rtl ? "1%" : "auto",
+          }}
         >
           0%
         </span>
         <span
-          className="absolute bottom-12 sm:bottom-10 text-[10px] uppercase tracking-[0.22em] opacity-50 font-mono"
-          style={{ right: rtl ? "auto" : 0, left: rtl ? 0 : "auto" }}
+          className="absolute text-[10px] uppercase tracking-[0.22em] opacity-60 font-mono tabular-nums"
+          style={{
+            bottom: "8%",
+            right: rtl ? "auto" : "1%",
+            left: rtl ? "1%" : "auto",
+          }}
         >
           100%
         </span>
