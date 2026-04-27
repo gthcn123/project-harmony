@@ -4,9 +4,10 @@ import resume from "@/data/resume.json";
 
 export type SiteData = typeof resume;
 
-const Ctx = createContext<{ data: SiteData; refresh: () => void }>({
+const Ctx = createContext<{ data: SiteData; refresh: () => void; loading: boolean }>({
   data: resume as SiteData,
   refresh: () => {},
+  loading: true,
 });
 
 function deepMerge<T>(base: T, patch: Partial<T> | undefined | null): T {
@@ -27,17 +28,22 @@ function deepMerge<T>(base: T, patch: Partial<T> | undefined | null): T {
 
 export function SiteDataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SiteData>(resume as SiteData);
+  const [loading, setLoading] = useState(true);
 
   const load = async () => {
-    const { data: row } = await supabase
-      .from("site_settings")
-      .select("data")
-      .eq("id", "singleton")
-      .maybeSingle();
-    if (row?.data && typeof row.data === "object" && Object.keys(row.data as object).length > 0) {
-      setData(deepMerge(resume as SiteData, row.data as Partial<SiteData>));
-    } else {
-      setData(resume as SiteData);
+    try {
+      const { data: row } = await supabase
+        .from("site_settings")
+        .select("data")
+        .eq("id", "singleton")
+        .maybeSingle();
+      if (row?.data && typeof row.data === "object" && Object.keys(row.data as object).length > 0) {
+        setData(deepMerge(resume as SiteData, row.data as Partial<SiteData>));
+      } else {
+        setData(resume as SiteData);
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -56,7 +62,18 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <Ctx.Provider value={{ data, refresh: load }}>{children}</Ctx.Provider>;
+  // Toggle a global <html> class so CSS can render shimmer placeholders
+  // behind every data-driven element while the first fetch resolves. This
+  // lets sections opt-in via [data-skel] without each one needing its own
+  // loading branch.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (loading) root.classList.add("data-loading");
+    else root.classList.remove("data-loading");
+    return () => root.classList.remove("data-loading");
+  }, [loading]);
+
+  return <Ctx.Provider value={{ data, refresh: load, loading }}>{children}</Ctx.Provider>;
 }
 
 export const useSiteData = () => useContext(Ctx);

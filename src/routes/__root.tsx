@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { PageBoot } from "@/components/PageBoot";
 import { KitsysArrowField } from "@/components/KitsysArrowField";
 import { Navbar } from "@/components/Navbar";
-import { SettingsDrawer } from "@/components/cms/SettingsDrawer";
+import { DataLoadingShade } from "@/components/DataLoadingShade";
 
 function NotFoundComponent() {
   return (
@@ -93,6 +93,8 @@ function RootComponent() {
           <HeroArrowBackdrop />
           <AnimatedOutlet />
           <Navbar />
+          {/* Skeleton silhouette while the singleton row is being fetched. */}
+          <DataLoadingShade />
           {/* Settings entry now lives inside the footer (ContactSection)
               so it reads as a polished admin control rather than a floating
               FAB cluttering the viewport. */}
