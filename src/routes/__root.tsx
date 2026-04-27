@@ -11,6 +11,7 @@ import { PageBoot } from "@/components/PageBoot";
 import { KitsysArrowField } from "@/components/KitsysArrowField";
 import { Navbar } from "@/components/Navbar";
 import { SettingsDrawer } from "@/components/cms/SettingsDrawer";
+import { DataLoadingShade } from "@/components/DataLoadingShade";
 
 function NotFoundComponent() {
   return (
