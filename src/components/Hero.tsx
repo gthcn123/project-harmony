@@ -10,7 +10,6 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, type PointerEvent } from "react";
 import { MagneticButton } from "./MagneticButton";
 import faresImg from "@/assets/fares.jpg";
-import { DotPattern } from "./Patterns";
 import { useSiteData } from "./SiteDataProvider";
 import { useLang } from "./LanguageProvider";
 
@@ -73,19 +72,11 @@ export function Hero() {
 
   return (
     <section id="top" className="relative min-h-screen pt-12 sm:pt-16 pb-24 overflow-hidden">
-      {/* Toned-down dot pattern for subtle texture */}
-      <DotPattern className="absolute inset-0 -z-10 opacity-40">
-        <div className="h-full w-full" />
-      </DotPattern>
-      {/* Soft mesh atmosphere — much dimmer so content stays primary */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 mesh-bg opacity-30 dark:opacity-40" />
       {/* Single calm accent halo, off to one side — visible in both themes */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-32 -right-32 h-[420px] w-[420px] rounded-full bg-primary/15 dark:bg-primary/20 blur-3xl"
       />
-      {/* Faint grid for depth, masked to fade at edges */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 grid-bg opacity-25 dark:opacity-30" />
 
       <div className="container mx-auto px-6 max-w-7xl">
         <motion.div
