@@ -94,9 +94,11 @@ export function LanguagesSection() {
           </p>
         </Reveal>
 
-        {/* ───────── Gauge only — no surrounding container ───────── */}
+        {/* ───────── Gauge only — no surrounding container ─────────
+            Extra top margin so the rounded stroke caps + halo never
+            visually clip into the heading above. */}
         <Reveal delay={0.05}>
-          <div className="mt-14 sm:mt-20">
+          <div className="mt-20 sm:mt-28">
             <Gauge
               langs={langs}
               total={total}
