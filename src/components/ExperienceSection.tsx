@@ -1,7 +1,6 @@
 import { Reveal } from "./Reveal";
 import { useSiteData } from "./SiteDataProvider";
 import { useLang } from "./LanguageProvider";
-import { ChevronPattern } from "./Patterns";
 import { useRef, useState, type MouseEvent } from "react";
 import { Building2, MapPin, CalendarDays, Sparkles, ArrowUpRight } from "lucide-react";
 
@@ -28,48 +27,46 @@ export function ExperienceSection() {
       id="work"
       className="py-24 sm:py-32 relative overflow-hidden bg-foreground text-background"
     >
-      <ChevronPattern>
-        <div className="container mx-auto px-6 max-w-7xl relative">
-          <Reveal>
-            <p className="text-xs uppercase tracking-[0.25em] opacity-60 mb-4">
-              / 03 — {t("Experience", "الخبرة")}
-            </p>
-            <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.95] max-w-4xl">
-              {t("Where I've ", "أين قضيت ")}
-              <span className="italic gradient-text-primary">
-                {t("put in the hours.", "ساعات العمل.")}
-              </span>
-            </h2>
-            <p className="mt-5 text-base sm:text-lg opacity-65 max-w-2xl leading-relaxed">
-              {t(
-                "A timeline of roles where I've shipped real software, collaborated with thoughtful teams, and grown as an engineer.",
-                "سجلٌّ مهني يرصد المحطات التي شحنت فيها برمجيات حقيقية وتعاونت مع فرق مميزة ونمَوت فيها كمهندس.",
-              )}
-            </p>
-          </Reveal>
+      <div className="container mx-auto px-6 max-w-7xl relative">
+        <Reveal>
+          <p className="text-xs uppercase tracking-[0.25em] opacity-60 mb-4">
+            / 03 — {t("Experience", "الخبرة")}
+          </p>
+          <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.92] max-w-4xl">
+            {t("Where I've ", "أين قضيت ")}
+            <span className="italic gradient-text-primary">
+              {t("put in the hours.", "ساعات العمل.")}
+            </span>
+          </h2>
+          <p className="mt-5 text-base sm:text-lg opacity-65 max-w-2xl leading-relaxed">
+            {t(
+              "A timeline of roles where I've shipped real software, collaborated with thoughtful teams, and grown as an engineer.",
+              "سجلٌّ مهني يرصد المحطات التي شحنت فيها برمجيات حقيقية وتعاونت مع فرق مميزة ونمَوت فيها كمهندس.",
+            )}
+          </p>
+        </Reveal>
 
-          <div className="mt-16 grid gap-6">
-            {data.experience.map((exp, i) => {
-              const l = lang === "ar" ? exp.ar : exp.en;
-              return (
-                <Reveal key={exp.company} delay={i * 0.08}>
-                  <ExperienceCard
-                    period={exp.period}
-                    company={exp.company}
-                    role={l.role}
-                    location={l.location}
-                    description={l.description}
-                    highlights={l.highlights}
-                    index={i}
-                    total={data.experience.length}
-                    labels={labels}
-                  />
-                </Reveal>
-              );
-            })}
-          </div>
+        <div className="mt-16 grid gap-6">
+          {data.experience.map((exp, i) => {
+            const l = lang === "ar" ? exp.ar : exp.en;
+            return (
+              <Reveal key={exp.company} delay={i * 0.08}>
+                <ExperienceCard
+                  period={exp.period}
+                  company={exp.company}
+                  role={l.role}
+                  location={l.location}
+                  description={l.description}
+                  highlights={l.highlights}
+                  index={i}
+                  total={data.experience.length}
+                  labels={labels}
+                />
+              </Reveal>
+            );
+          })}
         </div>
-      </ChevronPattern>
+      </div>
     </section>
   );
 }

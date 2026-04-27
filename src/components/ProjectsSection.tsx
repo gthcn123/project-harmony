@@ -2,20 +2,18 @@ import { Reveal } from "./Reveal";
 import { ArrowUpRight, GitFork, Star } from "lucide-react";
 import { useSiteData } from "./SiteDataProvider";
 import { useLang } from "./LanguageProvider";
-import { ChevronPattern } from "./Patterns";
 
 export function ProjectsSection() {
   const { data } = useSiteData();
   const { lang, t } = useLang();
   return (
     <section id="projects" className="py-24 sm:py-32">
-      <ChevronPattern>
-        <div className="container mx-auto px-6 max-w-7xl">
+      <div className="container mx-auto px-6 max-w-7xl">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
               / 04 — {t("Selected work", "أعمال مختارة")}
             </p>
-            <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.95] max-w-4xl">
+            <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.92] max-w-4xl">
               {t("Projects ", "مشاريع ")}
               <span className="italic gradient-text-primary">
                 {t("in the wild.", "على أرض الواقع.")}
@@ -76,8 +74,7 @@ export function ProjectsSection() {
               );
             })}
           </div>
-        </div>
-      </ChevronPattern>
+      </div>
     </section>
   );
 }
