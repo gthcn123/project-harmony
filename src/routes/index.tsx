@@ -50,22 +50,20 @@ function Index() {
       {/* Curated rhythm — five-tone band system creates magazine-style
           progression: light → surface → dark → soft → dark. Each transition
           is intentional and the contrast walks the eye down the page. */}
-      <SectionBand variant="light" pattern="grid-fine" divider roundBottom>
+      <SectionBand variant="light" divider roundBottom>
         <AboutSection />
       </SectionBand>
 
-      {/* Languages — moved above Skills. Uses an inverted-theme band so it
-          reads as a "negative" of the surrounding sections (dark in light
-          mode, light in dark mode). */}
-      <SectionBand variant="dark" pattern="grid-dots" divider roundTop roundBottom>
+      {/* Languages — moved above Skills. Inverted band for "negative" effect. */}
+      <SectionBand variant="dark" divider roundTop roundBottom>
         <LanguagesSection />
       </SectionBand>
 
-      <SectionBand variant="surface" pattern="grid-dots" divider roundTop roundBottom>
+      <SectionBand variant="surface" divider roundTop roundBottom>
         <SkillsSection />
       </SectionBand>
 
-      <SectionBand variant="dark" pattern="grid-fine" divider roundTop roundBottom>
+      <SectionBand variant="dark" divider roundTop roundBottom>
         <ExperienceSection />
       </SectionBand>
 
@@ -73,19 +71,15 @@ function Index() {
         <ProjectsSection />
       </SectionBand>
 
-      {/* Signature inverted band — pure black in light, pure white in dark. */}
-      <SectionBand variant="dark" pattern="none" divider roundTop roundBottom>
+      <SectionBand variant="dark" divider roundTop roundBottom>
         <AchievementsSection />
       </SectionBand>
 
-      {/* GitHub section keeps its own animated GlowDots backdrop — no band
-          pattern here so the physics layer reads cleanly without a second
-          dotted background underneath. */}
-      <SectionBand variant="surface" pattern="none" divider roundTop roundBottom>
+      <SectionBand variant="surface" divider roundTop roundBottom>
         <GithubActivitySection />
       </SectionBand>
 
-      <SectionBand variant="dark" pattern="grid-fine" divider roundTop>
+      <SectionBand variant="dark" divider roundTop>
         <ContactSection />
       </SectionBand>
     </div>

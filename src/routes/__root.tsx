@@ -93,14 +93,9 @@ function RootComponent() {
           <HeroArrowBackdrop />
           <AnimatedOutlet />
           <Navbar />
-          {/* Floating admin entry — sits in the top-right corner above
-              all page content. The drawer itself handles authentication. */}
-          <div
-            className="fixed z-[60] top-3 right-3 sm:top-4 sm:right-4 rtl:right-auto rtl:left-3 rtl:sm:left-4"
-            style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
-          >
-            <SettingsDrawer />
-          </div>
+          {/* Settings entry now lives inside the footer (ContactSection)
+              so it reads as a polished admin control rather than a floating
+              FAB cluttering the viewport. */}
           <Toaster position="bottom-right" />
         </SiteDataProvider>
       </LanguageProvider>

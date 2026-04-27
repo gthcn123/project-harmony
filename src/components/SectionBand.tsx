@@ -3,12 +3,10 @@ import type { ReactNode } from "react";
 /**
  * SectionBand — alternating colored bands that wrap each main section.
  *
- * Three variants cycle across the page: light, dark, primary.
- * In dark mode, light and dark swap automatically (the variant is the same,
- * but the underlying tokens flip), while primary stays as the brand accent.
- *
- * This gives the homepage a deliberate, magazine-style rhythm of contrasting
- * sections while keeping the design system cohesive.
+ * Each variant maps to a base background token AND, where applicable, a
+ * brand-tinted gradient overlay so white surfaces never feel flat. The
+ * overlay reads as a premium paper-to-indigo wash in light mode and a
+ * subtle indigo deepening in dark mode.
  */
 export type BandVariant = "light" | "dark" | "primary" | "surface" | "soft";
 
@@ -21,9 +19,9 @@ interface Props {
   pattern?: "grid" | "grid-fine" | "grid-dots" | "mesh" | "aurora" | "none";
   /** Show top hairline divider */
   divider?: boolean;
-  /** Round the bottom corners — creates a soft "card stack" rhythm between sections. */
+  /** Round the bottom corners */
   roundBottom?: boolean;
-  /** Round the top corners — pairs with the previous section's roundBottom. */
+  /** Round the top corners */
   roundTop?: boolean;
 }
 
@@ -33,6 +31,14 @@ const variantClasses: Record<BandVariant, string> = {
   primary: "bg-band-primary text-band-primary-foreground",
   surface: "bg-band-surface text-band-surface-foreground",
   soft: "bg-band-soft text-band-soft-foreground",
+};
+
+const variantGradient: Record<BandVariant, string | null> = {
+  light: "var(--band-gradient-light)",
+  surface: "var(--band-gradient-surface)",
+  soft: "var(--band-gradient-soft)",
+  dark: null,
+  primary: null,
 };
 
 const patternClasses: Record<NonNullable<Props["pattern"]>, string> = {
@@ -58,18 +64,14 @@ export function SectionBand({
     roundTop ? "rounded-t-[2.5rem] sm:rounded-t-[3.5rem]" : "",
     roundBottom ? "rounded-b-[2.5rem] sm:rounded-b-[3.5rem]" : "",
   ].filter(Boolean).join(" ");
-  // Negative top margin pulls each rounded-top band up so it visually
-  // overlaps the previous band's rounded bottom — creating a layered
-  // "card stack" where every section's tail tucks beneath the next one.
   const overlapClass = roundTop ? "-mt-10 sm:-mt-16" : "";
+  const gradient = variantGradient[variant];
   return (
     <div
       id={id}
       data-band={variant}
       className={`relative isolate noise-overlay overflow-hidden ${variantClasses[variant]} ${radiusClasses} ${overlapClass} ${className}`}
       style={{
-        // Stack later sections above earlier ones so the overlap is visible
-        // and the rounded top corners sit on top of the previous section.
         zIndex: roundTop ? 1 : 0,
         ...(roundBottom || roundTop
           ? {
@@ -81,6 +83,16 @@ export function SectionBand({
     >
       {divider && (
         <div className="absolute top-0 left-0 right-0 section-divider opacity-60" />
+      )}
+      {/* Brand gradient wash — sits between the base color and the content
+          layer. Only applied to light-tone variants where a flat white would
+          otherwise look sterile. */}
+      {gradient && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-[2]"
+          style={{ backgroundImage: gradient }}
+        />
       )}
       {pattern !== "none" && (
         <div
