@@ -181,7 +181,10 @@ function Gauge({
           maxWidth: SIZE,
           // Reserve room for the half-circle PLUS the endpoint labels and a
           // touch of padding so 0% / 100% are never clipped on any viewport.
-          aspectRatio: `${SIZE} / ${SIZE / 2 + 56}`,
+          // Extra vertical padding pushes the arc down so the title above
+          // never gets crowded by the gauge's rounded caps or halo.
+          aspectRatio: `${SIZE} / ${SIZE / 2 + 72}`,
+          paddingTop: 16,
         }}
       >
         {/* Halo behind gauge */}
