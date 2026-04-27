@@ -13,9 +13,9 @@ export function ProjectsSection() {
             <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
               / 04 — {t("Selected work", "أعمال مختارة")}
             </p>
-            <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.92] max-w-4xl">
+            <h2 className="font-display text-5xl sm:text-7xl tracking-[-0.05em] leading-[0.88] max-w-4xl">
               {t("Projects ", "مشاريع ")}
-              <span className="italic gradient-text-primary">
+              <span className="italic gradient-text-primary -ms-[0.08em]">
                 {t("in the wild.", "على أرض الواقع.")}
               </span>
             </h2>
