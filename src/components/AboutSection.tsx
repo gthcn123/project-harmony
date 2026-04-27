@@ -65,12 +65,12 @@ function PhysicsHeading({
   return (
     <h2
       ref={ref}
-      className="font-display text-5xl sm:text-7xl tracking-[-0.04em] leading-[0.95]"
+      className="font-display text-5xl sm:text-7xl tracking-[-0.05em] leading-[0.88]"
     >
       <span className="inline-block whitespace-pre-wrap">
         {renderChars(prefix, 0)}
       </span>
-      <span className="inline-block whitespace-pre-wrap italic gradient-text-primary">
+      <span className="inline-block whitespace-pre-wrap italic gradient-text-primary -ms-[0.08em]">
         {renderChars(accent, 0.18, "italic")}
       </span>
     </h2>
