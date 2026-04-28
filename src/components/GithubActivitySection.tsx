@@ -309,7 +309,15 @@ export function GithubActivitySection() {
                 <span>{t("More", "أكثر")}</span>
               </div>
             </div>
-            <div className="overflow-x-auto no-scrollbar">
+            {/* Force LTR on the scroll container so horizontal overflow
+                scrolls identically in Arabic — the heatmap reads Jan→Dec
+                left-to-right regardless of UI language. Without this, RTL
+                inverts the scroll origin and the chart can feel locked. */}
+            <div
+              dir="ltr"
+              className="overflow-x-auto no-scrollbar -mx-1 px-1"
+              style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-x pan-y" }}
+            >
               {loading && !grid ? (
                 <HeatmapSkeleton />
               ) : (
