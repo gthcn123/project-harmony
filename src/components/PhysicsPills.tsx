@@ -553,7 +553,18 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
     // Recompute on scroll too — `getBoundingClientRect` reads here are cheap
     // and ensure the floor stays glued to the next section's top edge even
     // when sticky/parallax content shifts vertical positions.
-    const onScrollFloor = () => buildWalls(sizeRef.current.w, sizeRef.current.h);
+    // Throttle wall rebuilds to once per animation frame — avoids
+    // rebuilding the world dozens of times during a fling-scroll. The
+    // per-step clamp guard already keeps bodies inside between rebuilds.
+    let scrollTick = false;
+    const onScrollFloor = () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        buildWalls(sizeRef.current.w, sizeRef.current.h);
+      });
+    };
     window.addEventListener("scroll", onScrollFloor, { passive: true });
 
     const io = new IntersectionObserver(
