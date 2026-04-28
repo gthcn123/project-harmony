@@ -221,28 +221,28 @@
   --band-surface-foreground: oklch(0.985 0.004 255);
   --band-soft: oklch(0.16 0.04 268);
   --band-soft-foreground: oklch(0.985 0.004 255);
-  /* Dark-mode brand gradients: richer indigo wash with brand glows so the
-     "light" inverted sections still feel branded and dimensional. */
+  /* Dark-mode band gradients: deep black washes with subtle navy lift so
+     sections feel layered and premium without losing contrast. */
   --band-gradient-light:
     radial-gradient(ellipse 70% 55% at 0% 0%,
-      oklch(0.45 0.22 268 / 0.45) 0%, transparent 60%),
+      oklch(0.05 0.015 260 / 0.55) 0%, transparent 60%),
     radial-gradient(ellipse 75% 60% at 100% 100%,
-      oklch(0.4 0.2 268 / 0.4) 0%, transparent 65%),
+      oklch(0.02 0.008 260 / 0.65) 0%, transparent 65%),
     linear-gradient(180deg,
-      oklch(0.14 0.04 268 / 0.4) 0%,
-      oklch(0.22 0.09 268 / 0.7) 100%);
+      oklch(0.06 0.018 260 / 0.4) 0%,
+      oklch(0 0 0 / 0.55) 100%);
   --band-gradient-surface:
     radial-gradient(ellipse 75% 60% at 100% 0%,
-      oklch(0.42 0.22 268 / 0.5) 0%, transparent 60%),
+      oklch(0.04 0.012 260 / 0.6) 0%, transparent 60%),
     linear-gradient(180deg,
-      oklch(0.15 0.05 268 / 0.45) 0%,
-      oklch(0.24 0.1 268 / 0.75) 100%);
+      oklch(0.05 0.015 260 / 0.45) 0%,
+      oklch(0.01 0.005 260 / 0.7) 100%);
   --band-gradient-soft:
     radial-gradient(ellipse 80% 60% at 50% 0%,
-      oklch(0.45 0.22 268 / 0.5) 0%, transparent 65%),
+      oklch(0.06 0.018 260 / 0.55) 0%, transparent 65%),
     linear-gradient(180deg,
-      oklch(0.2 0.07 268 / 0.5) 0%,
-      oklch(0.28 0.12 268 / 0.85) 100%);
+      oklch(0.08 0.022 260 / 0.5) 0%,
+      oklch(0 0 0 / 0.65) 100%);
   --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
   --gradient-mesh: radial-gradient(at 20% 20%, oklch(0.32 0.18 268 / 0.5) 0px, transparent 50%),
                    radial-gradient(at 80% 0%, oklch(0.28 0.16 240 / 0.4) 0px, transparent 50%),
