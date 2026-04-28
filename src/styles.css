@@ -656,6 +656,36 @@
   html.booting .chevron-canvas {
     opacity: 0;
   }
+  /* ---------- Branded backdrop behind the physics arrow field ----------
+     Light mode: a refined #011025-tinted radial wash that gives the canvas
+     depth without overpowering page content. Dark mode: collapses to a
+     near-black radial so arrows still pop while the surface feels premium.
+     The wash is applied to the same fixed wrapper as the canvas so it
+     follows scroll/opacity perfectly. */
+  .arrow-backdrop {
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 0%,
+        oklch(0.16 0.07 255 / 0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 60% at 100% 100%,
+        oklch(0.13 0.06 255 / 0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 60% at 0% 100%,
+        oklch(0.18 0.08 250 / 0.16) 0%, transparent 65%),
+      linear-gradient(180deg,
+        oklch(0.985 0.004 255 / 0) 0%,
+        oklch(0.13 0.06 255 / 0.08) 100%);
+  }
+  .dark .arrow-backdrop {
+    background:
+      radial-gradient(ellipse 95% 70% at 50% 0%,
+        oklch(0.04 0.012 260 / 0.55) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 60% at 100% 100%,
+        oklch(0.02 0.008 260 / 0.7) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 60% at 0% 100%,
+        oklch(0.05 0.015 260 / 0.55) 0%, transparent 65%),
+      linear-gradient(180deg,
+        oklch(0.06 0.018 268 / 0.3) 0%,
+        oklch(0 0 0 / 0.55) 100%);
+  }
   @keyframes boot-rise {
     0% {
       opacity: 0;
