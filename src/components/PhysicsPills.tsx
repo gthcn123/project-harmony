@@ -105,6 +105,14 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
   const visibleRef = useRef(true);
   const rafRef = useRef<number | null>(null);
   const sizeRef = useRef({ w: 0, h: height });
+  // Authoritative playable rect (in world coords). All clamping reads from
+  // here so the walls and the per-frame guard can never disagree.
+  const boundsRef = useRef({
+    minX: 0,
+    maxX: 0,
+    minY: -OVERFLOW_TOP,
+    maxY: height,
+  });
   const spawnTimersRef = useRef<number[]>([]);
   const reducedMotionRef = useRef(false);
   const hoveredRef = useRef<ExtBody | null>(null);
