@@ -186,7 +186,7 @@ function RailItem({ item, rtl }: { item: any; rtl: boolean }) {
         />
       )}
       <Icon
-        className={`relative h-4 w-4 ${
+        className={`relative h-3.5 w-3.5 ${
           item.accent ? "text-background" : item.active ? "text-foreground" : "text-foreground/75 group-hover:text-foreground"
         }`}
       />
@@ -194,7 +194,7 @@ function RailItem({ item, rtl }: { item: any; rtl: boolean }) {
     </>
   );
   const cls =
-    "group relative grid place-items-center h-9 w-9 rounded-full transition-colors hover:bg-secondary";
+    "group relative grid place-items-center h-7 w-7 rounded-full transition-colors hover:bg-secondary";
   if (item.to) {
     return (
       <Link
