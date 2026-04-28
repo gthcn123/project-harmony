@@ -368,17 +368,142 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
         render: { visible: false },
       };
       const dynOffset = computeDynamicFloorOffset(h);
-      const floor = Matter.Bodies.rectangle(w / 2, h - dynOffset + WALL_T / 2, w * 2, WALL_T, opts);
-      // Ceiling Y depends on whether we've sealed it yet.
-      const ceilY = ceilingSealedRef.current
-        ? -WALL_T / 2
-        : -OVERFLOW_TOP - WALL_T * 4 - WALL_T / 2;
-      const ceil = Matter.Bodies.rectangle(w / 2, ceilY, w * 2, WALL_T, opts);
-      const left = Matter.Bodies.rectangle(-WALL_T / 2, h / 2, WALL_T, h * 4, opts);
-      const right = Matter.Bodies.rectangle(w + WALL_T / 2, h / 2, WALL_T, h * 4, opts);
+      // Inner edges of the playable rect — these are the EXACT boundaries
+      // the per-frame clamp uses. Walls are placed so their inner face sits
+      // on these lines, then extended outward by WALL_T thickness as a
+      // tunneling safety net.
+      const floorY = h - dynOffset;
+      const ceilingOpenY = -OVERFLOW_TOP;
+      const ceilingSealedY = 0;
+      const innerCeilY = ceilingSealedRef.current ? ceilingSealedY : ceilingOpenY;
+      boundsRef.current = {
+        minX: 0,
+        maxX: w,
+        minY: innerCeilY,
+        maxY: floorY,
+      };
+
+      const floor = Matter.Bodies.rectangle(
+        w / 2,
+        floorY + WALL_T / 2,
+        w * 2,
+        WALL_T,
+        opts,
+      );
+      const ceil = Matter.Bodies.rectangle(
+        w / 2,
+        innerCeilY - WALL_T / 2,
+        w * 2,
+        WALL_T,
+        opts,
+      );
+      const left = Matter.Bodies.rectangle(
+        -WALL_T / 2,
+        h / 2,
+        WALL_T,
+        h * 4,
+        opts,
+      );
+      const right = Matter.Bodies.rectangle(
+        w + WALL_T / 2,
+        h / 2,
+        WALL_T,
+        h * 4,
+        opts,
+      );
       wallsRef.current = [floor, ceil, left, right];
       Matter.World.add(engine.world, wallsRef.current);
+      // After a wall move (resize / scroll / data change) some bodies may
+      // now be on the wrong side. Sweep them back inside immediately.
+      clampBodies();
     };
+
+    /**
+     * Hard containment guard. Runs every physics step AND every render
+     * frame. For every body:
+     *  1. Cap per-axis speed to MAX_SPEED so a single step can never travel
+     *     further than the wall thickness.
+     *  2. If the AABB has crossed an inner bound (e.g. after a resize, a
+     *     scroll-driven floor lift, or a teleporting drag), snap the body
+     *     back inside and zero the outward-pointing velocity component.
+     *
+     * Together with the thick walls + low slop + bumped solver iterations,
+     * this makes escape geometrically impossible regardless of frame rate,
+     * scroll speed, or DOM reflows.
+     */
+    const clampBodies = () => {
+      const b = boundsRef.current;
+      const drag = dragRef.current;
+      const draggedBody = drag.kind === "dragging" ? drag.body : null;
+      for (const body of bodiesRef.current) {
+        // Speed cap (always — even the dragged body, to keep flicks sane).
+        const v = body.velocity;
+        let vx = v.x;
+        let vy = v.y;
+        if (vx > MAX_SPEED) vx = MAX_SPEED;
+        else if (vx < -MAX_SPEED) vx = -MAX_SPEED;
+        if (vy > MAX_SPEED) vy = MAX_SPEED;
+        else if (vy < -MAX_SPEED) vy = -MAX_SPEED;
+        if (vx !== v.x || vy !== v.y) {
+          Matter.Body.setVelocity(body, { x: vx, y: vy });
+        }
+
+        // Don't fight the user while they're actively dragging — the
+        // mouse-constraint solver handles containment via the walls,
+        // and forcibly snapping mid-drag feels jittery.
+        if (body === draggedBody) continue;
+
+        // Use the body's chamfered AABB half-extents — this is what
+        // physically collides with the walls.
+        const hw = (body.bounds.max.x - body.bounds.min.x) / 2;
+        const hh = (body.bounds.max.y - body.bounds.min.y) / 2;
+        const px = body.position.x;
+        const py = body.position.y;
+        let nx = px;
+        let ny = py;
+        let clampedX = false;
+        let clampedY = false;
+        if (px - hw < b.minX) {
+          nx = b.minX + hw;
+          clampedX = true;
+        } else if (px + hw > b.maxX) {
+          nx = b.maxX - hw;
+          clampedX = true;
+        }
+        // Ceiling: only enforce when sealed (open ceiling sits far above).
+        if (py - hh < b.minY) {
+          ny = b.minY + hh;
+          clampedY = true;
+        } else if (py + hh > b.maxY) {
+          ny = b.maxY - hh;
+          clampedY = true;
+        }
+        if (clampedX || clampedY) {
+          Matter.Body.setPosition(body, { x: nx, y: ny });
+          // Zero the outward-pointing component so the body comes to rest
+          // against the wall rather than re-penetrating next step.
+          const cv = body.velocity;
+          let cvx = cv.x;
+          let cvy = cv.y;
+          if (clampedX) {
+            if (nx <= b.minX + hw + 0.5 && cvx < 0) cvx = 0;
+            if (nx >= b.maxX - hw - 0.5 && cvx > 0) cvx = 0;
+          }
+          if (clampedY) {
+            if (ny <= b.minY + hh + 0.5 && cvy < 0) cvy = 0;
+            if (ny >= b.maxY - hh - 0.5 && cvy > 0) cvy = 0;
+          }
+          if (cvx !== cv.x || cvy !== cv.y) {
+            Matter.Body.setVelocity(body, { x: cvx, y: cvy });
+          }
+        }
+      }
+    };
+
+    // Run the clamp before EVERY physics solve. This catches any wall
+    // reposition that happened since the last frame (scroll handler /
+    // ResizeObserver) before the solver tries to resolve a deep penetration.
+    Matter.Events.on(engine, "beforeUpdate", clampBodies);
 
 
 
