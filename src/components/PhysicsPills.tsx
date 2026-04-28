@@ -147,9 +147,16 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
       // Stronger downward gravity — pills should fall in a straight line,
       // not drift sideways. scale bumped from 0.0011 → 0.0014.
       gravity: { x: 0, y: reducedMotionRef.current ? 0 : 1, scale: 0.0014 },
-      positionIterations: 10,
-      velocityIterations: 8,
-      constraintIterations: 3,
+      // Bumped solver iterations for tight, no-jitter contact resolution
+      // against the (now thicker) walls.
+      positionIterations: 14,
+      velocityIterations: 12,
+      constraintIterations: 4,
+      // Disable sleeping: a sleeping body that gets pushed by a moving wall
+      // (e.g. resize / floor recompute) can briefly end up on the wrong side
+      // before waking. Always-awake guarantees the per-frame clamp guard
+      // catches every body, every frame.
+      enableSleeping: false,
     });
     engineRef.current = engine;
 
