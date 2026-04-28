@@ -206,7 +206,10 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
         frictionAir: 0.032,
         // Much lighter density so tilt/gravity moves them easily.
         density: 0.0004,
-        slop: 0.03,
+        // Tighter slop so the solver leaves almost no penetration room
+        // against the walls — combined with the per-frame clamp this
+        // makes escape geometrically impossible.
+        slop: 0.005,
         angle,
       }) as ExtBody;
       body.__label = label;
