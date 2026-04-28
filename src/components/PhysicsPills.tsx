@@ -1204,6 +1204,7 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
       requestMotionRef.current = null;
       Matter.Events.off(engine, "beforeUpdate", onSensorTick);
       Matter.Events.off(engine, "beforeUpdate", onBeforeUpdate);
+      Matter.Events.off(engine, "beforeUpdate", clampBodies);
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerup", finishPointer);
