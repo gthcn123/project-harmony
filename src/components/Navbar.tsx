@@ -77,7 +77,7 @@ export function Navbar() {
 
   return (
     <motion.aside
-      initial={{ x: lang === "ar" ? 60 : -60, opacity: 0 }}
+      initial={{ x: lang === "ar" ? -60 : 60, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
       style={{
