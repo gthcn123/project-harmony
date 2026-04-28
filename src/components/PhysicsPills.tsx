@@ -72,7 +72,15 @@ type ExtBody = Matter.Body & {
   __entered?: boolean;
 };
 
-const WALL_T = 80;
+// Walls are intentionally THICK so that even on a hard frame-drop or a
+// sudden scroll/resize-driven teleport, no body can tunnel through. The
+// wall's inner edge is what matters — the extra thickness is purely a
+// safety margin against high-velocity penetration.
+const WALL_T = 240;
+// Hard cap on per-axis speed (CSS px / step). Combined with the per-frame
+// clamp guard below, this guarantees a body can never travel further than
+// ~MAX_SPEED in one physics step, which is far less than WALL_T.
+const MAX_SPEED = 38;
 // Extra drawable area ABOVE the visual section. Pills can rise into this
 // zone (e.g. when the user tilts the phone backward or flicks them up) and
 // remain visible — only the dark band at the very top of the page (outside
