@@ -77,7 +77,7 @@ export function Navbar() {
 
   return (
     <motion.aside
-      initial={{ x: lang === "ar" ? 60 : -60, opacity: 0 }}
+      initial={{ x: lang === "ar" ? -60 : 60, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
       style={{
@@ -85,12 +85,12 @@ export function Navbar() {
         paddingTop: "env(safe-area-inset-top, 0px)",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
-      className="fixed top-1/2 -translate-y-1/2 z-50 left-2 sm:left-3 rtl:left-auto rtl:right-2 rtl:sm:right-3 pointer-events-none [&>*]:pointer-events-auto"
+      className="fixed top-1/2 -translate-y-1/2 z-50 right-2 sm:right-3 rtl:right-auto rtl:left-2 rtl:sm:left-3 pointer-events-none [&>*]:pointer-events-auto"
       aria-label="Primary"
     >
       <LayoutGroup id="navbar-rail">
         <nav
-          className={`flex flex-col items-center gap-1.5 rounded-full px-1.5 py-2 backdrop-blur-xl border transition-all ${
+          className={`flex flex-col items-center gap-1 rounded-full px-1 py-1.5 backdrop-blur-xl border transition-all ${
             scrolled
               ? "bg-[var(--surface-1)]/85 border-[var(--hairline)] brand-shadow"
               : "bg-[var(--surface-1)]/65 border-[var(--hairline)] brand-shadow-sm"
@@ -100,17 +100,17 @@ export function Navbar() {
           <Link
             to="/"
             aria-label="Fares — Home"
-            className="relative grid place-items-center h-9 w-9 rounded-full font-display text-sm tracking-tight text-foreground hover:bg-secondary transition-colors"
+            className="relative grid place-items-center h-7 w-7 rounded-full font-display text-[11px] tracking-tight text-foreground hover:bg-secondary transition-colors"
           >
             F.
           </Link>
-          <span className="my-0.5 h-px w-5 bg-[var(--hairline)]" />
+          <span className="my-0.5 h-px w-4 bg-[var(--hairline)]" />
 
           {items.map((it) => (
             <RailItem key={it.key} item={it} rtl={lang === "ar"} />
           ))}
 
-          <span className="my-0.5 h-px w-5 bg-[var(--hairline)]" />
+          <span className="my-0.5 h-px w-4 bg-[var(--hairline)]" />
 
           {/* Theme toggle */}
           <button
@@ -120,7 +120,7 @@ export function Navbar() {
               toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
             }}
             aria-label={t("Toggle theme", "تبديل السمة")}
-            className="group relative grid place-items-center h-9 w-9 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
+            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
           >
             <AnimatePresence mode="wait" initial={false}>
               {theme === "light" ? (
@@ -132,7 +132,7 @@ export function Navbar() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 grid place-items-center"
                 >
-                  <Moon className="h-4 w-4" />
+                  <Moon className="h-3.5 w-3.5" />
                 </motion.span>
               ) : (
                 <motion.span
@@ -143,7 +143,7 @@ export function Navbar() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 grid place-items-center"
                 >
-                  <Sun className="h-4 w-4" />
+                  <Sun className="h-3.5 w-3.5" />
                 </motion.span>
               )}
             </AnimatePresence>
@@ -155,7 +155,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label={t("Toggle language", "تبديل اللغة")}
-            className="group relative grid place-items-center h-9 w-9 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
+            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
           >
             <span className="font-display text-[11px] tracking-wider tabular-nums">
               {lang === "ar" ? "EN" : "ع"}
@@ -186,7 +186,7 @@ function RailItem({ item, rtl }: { item: any; rtl: boolean }) {
         />
       )}
       <Icon
-        className={`relative h-4 w-4 ${
+        className={`relative h-3.5 w-3.5 ${
           item.accent ? "text-background" : item.active ? "text-foreground" : "text-foreground/75 group-hover:text-foreground"
         }`}
       />
@@ -194,7 +194,7 @@ function RailItem({ item, rtl }: { item: any; rtl: boolean }) {
     </>
   );
   const cls =
-    "group relative grid place-items-center h-9 w-9 rounded-full transition-colors hover:bg-secondary";
+    "group relative grid place-items-center h-7 w-7 rounded-full transition-colors hover:bg-secondary";
   if (item.to) {
     return (
       <Link
@@ -215,18 +215,19 @@ function RailItem({ item, rtl }: { item: any; rtl: boolean }) {
 }
 
 function Tooltip({ children, rtl }: { children: React.ReactNode; rtl: boolean }) {
-  // Hidden by default, slides in on hover/focus from the rail's inner edge.
+  // The rail sits on the right edge for EN and left edge for AR, so the
+  // tooltip always slides toward the inner (screen-center) side.
+  // EN → tooltip to the left of the icon; AR → tooltip to the right.
   return (
     <span
       role="tooltip"
-      className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-foreground text-background opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all duration-200 brand-shadow-sm ${
-        rtl ? "right-full me-2 rtl:translate-x-1 rtl:group-hover:translate-x-0" : "left-full ms-2"
-      }`}
+      className="pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-foreground text-background opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-200 brand-shadow-sm"
       style={{
-        marginLeft: rtl ? undefined : 12,
-        marginRight: rtl ? 12 : undefined,
-        left: rtl ? "auto" : "100%",
-        right: rtl ? "100%" : "auto",
+        // Inner-edge placement: opposite to the rail's screen edge.
+        left: rtl ? "100%" : "auto",
+        right: rtl ? "auto" : "100%",
+        marginLeft: rtl ? 10 : undefined,
+        marginRight: rtl ? undefined : 10,
       }}
     >
       {children}

@@ -153,7 +153,7 @@ function HeroArrowBackdrop() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 transition-opacity duration-300"
+      className="arrow-backdrop pointer-events-none fixed inset-0 -z-10 transition-opacity duration-300"
       style={{ opacity: opacity * 0.55 }}
     >
       <KitsysArrowField mode="fixed" className="chevron-canvas" />
