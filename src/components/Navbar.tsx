@@ -215,18 +215,19 @@ function RailItem({ item, rtl }: { item: any; rtl: boolean }) {
 }
 
 function Tooltip({ children, rtl }: { children: React.ReactNode; rtl: boolean }) {
-  // Hidden by default, slides in on hover/focus from the rail's inner edge.
+  // The rail sits on the right edge for EN and left edge for AR, so the
+  // tooltip always slides toward the inner (screen-center) side.
+  // EN → tooltip to the left of the icon; AR → tooltip to the right.
   return (
     <span
       role="tooltip"
-      className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-foreground text-background opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all duration-200 brand-shadow-sm ${
-        rtl ? "right-full me-2 rtl:translate-x-1 rtl:group-hover:translate-x-0" : "left-full ms-2"
-      }`}
+      className="pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-foreground text-background opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-200 brand-shadow-sm"
       style={{
-        marginLeft: rtl ? undefined : 12,
-        marginRight: rtl ? 12 : undefined,
-        left: rtl ? "auto" : "100%",
-        right: rtl ? "100%" : "auto",
+        // Inner-edge placement: opposite to the rail's screen edge.
+        left: rtl ? "100%" : "auto",
+        right: rtl ? "auto" : "100%",
+        marginLeft: rtl ? 10 : undefined,
+        marginRight: rtl ? undefined : 10,
       }}
     >
       {children}
