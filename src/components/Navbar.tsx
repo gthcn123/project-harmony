@@ -100,11 +100,11 @@ export function Navbar() {
           <Link
             to="/"
             aria-label="Fares — Home"
-            className="relative grid place-items-center h-9 w-9 rounded-full font-display text-sm tracking-tight text-foreground hover:bg-secondary transition-colors"
+            className="relative grid place-items-center h-7 w-7 rounded-full font-display text-[11px] tracking-tight text-foreground hover:bg-secondary transition-colors"
           >
             F.
           </Link>
-          <span className="my-0.5 h-px w-5 bg-[var(--hairline)]" />
+          <span className="my-0.5 h-px w-4 bg-[var(--hairline)]" />
 
           {items.map((it) => (
             <RailItem key={it.key} item={it} rtl={lang === "ar"} />
