@@ -110,7 +110,7 @@ export function Navbar() {
             <RailItem key={it.key} item={it} rtl={lang === "ar"} />
           ))}
 
-          <span className="my-0.5 h-px w-5 bg-[var(--hairline)]" />
+          <span className="my-0.5 h-px w-4 bg-[var(--hairline)]" />
 
           {/* Theme toggle */}
           <button
@@ -120,7 +120,7 @@ export function Navbar() {
               toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
             }}
             aria-label={t("Toggle theme", "تبديل السمة")}
-            className="group relative grid place-items-center h-9 w-9 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
+            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
           >
             <AnimatePresence mode="wait" initial={false}>
               {theme === "light" ? (
@@ -132,7 +132,7 @@ export function Navbar() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 grid place-items-center"
                 >
-                  <Moon className="h-4 w-4" />
+                  <Moon className="h-3.5 w-3.5" />
                 </motion.span>
               ) : (
                 <motion.span
@@ -143,7 +143,7 @@ export function Navbar() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 grid place-items-center"
                 >
-                  <Sun className="h-4 w-4" />
+                  <Sun className="h-3.5 w-3.5" />
                 </motion.span>
               )}
             </AnimatePresence>
@@ -155,7 +155,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label={t("Toggle language", "تبديل اللغة")}
-            className="group relative grid place-items-center h-9 w-9 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
+            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
           >
             <span className="font-display text-[11px] tracking-wider tabular-nums">
               {lang === "ar" ? "EN" : "ع"}
