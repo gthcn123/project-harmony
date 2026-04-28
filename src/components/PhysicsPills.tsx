@@ -586,6 +586,10 @@ export const PhysicsPills = forwardRef<PhysicsPillsHandle, Props>(function Physi
       if (!visibleRef.current) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
+      // Final containment pass right before painting — guarantees the
+      // pixels we draw are always inside the playable rect, even if a
+      // ResizeObserver/scroll handler shifted walls mid-frame.
+      clampBodies();
       const { w, h } = sizeRef.current;
       // Clear includes the OVERFLOW_TOP zone above the section so pills
       // that rose into it get repainted cleanly each frame.
