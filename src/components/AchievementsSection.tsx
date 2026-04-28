@@ -45,7 +45,7 @@ export function AchievementsSection() {
   const { lang, t } = useLang();
 
   return (
-    <section className="relative py-28 sm:py-36 overflow-hidden">
+    <section className="relative section-loose overflow-hidden">
       {/* Interactive glowing-dots field — full-bleed, reacts to cursor / touch.
           Uses currentColor so dots/glow inherit the inverted band color
           (white in light mode, black in dark mode). */}
@@ -68,7 +68,7 @@ export function AchievementsSection() {
         }}
       />
 
-      <div className="relative container mx-auto px-6 max-w-7xl">
+      <div className="relative container mx-auto section-px max-w-7xl">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
             <p className="text-xs uppercase tracking-[0.3em] opacity-60 mb-5">

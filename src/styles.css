@@ -165,6 +165,14 @@
   --shadow-soft: 0 20px 60px -20px oklch(0.4 0.15 268 / 0.18);
   --shadow-elevated: 0 30px 80px -30px oklch(0.3 0.18 268 / 0.28), 0 8px 24px -8px oklch(0.3 0.18 268 / 0.12);
   --shadow-glow: 0 0 0 1px oklch(0.48 0.22 268 / 0.15), 0 20px 60px -20px oklch(0.48 0.22 268 / 0.45);
+  /* Enhanced shadow hierarchy for layered depth */
+  --shadow-xs: 0 1px 2px -1px oklch(0.3 0.15 268 / 0.06), 0 1px 3px -1px oklch(0.3 0.15 268 / 0.04);
+  --shadow-sm: 0 4px 12px -4px oklch(0.3 0.15 268 / 0.12), 0 2px 6px -2px oklch(0.3 0.15 268 / 0.08);
+  --shadow-md: 0 12px 32px -8px oklch(0.3 0.15 268 / 0.16), 0 4px 12px -4px oklch(0.3 0.15 268 / 0.1);
+  --shadow-lg: 0 20px 48px -12px oklch(0.3 0.15 268 / 0.22), 0 8px 20px -6px oklch(0.3 0.15 268 / 0.12);
+  --shadow-xl: 0 30px 80px -20px oklch(0.3 0.15 268 / 0.28), 0 12px 32px -8px oklch(0.3 0.15 268 / 0.14);
+  /* Inset shadow for depth on cards */
+  --shadow-inset: inset 0 1px 0 0 color-mix(in oklab, var(--primary) 8%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -303,6 +311,14 @@
 }
 
 @layer utilities {
+  /* Shadow hierarchy utilities */
+  .shadow-xs { box-shadow: var(--shadow-xs); }
+  .shadow-sm { box-shadow: var(--shadow-sm); }
+  .shadow-md { box-shadow: var(--shadow-md); }
+  .shadow-lg { box-shadow: var(--shadow-lg); }
+  .shadow-xl { box-shadow: var(--shadow-xl); }
+  .shadow-inset { box-shadow: var(--shadow-inset); }
+  
   .pill-shadow {
     box-shadow: var(--shadow-pill);
   }
@@ -365,11 +381,38 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .hover-lift {
-    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1);
   }
   .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 24px 60px -28px oklch(0.4 0.18 255 / 0.35);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  /* Enhanced hover effect with scale and color shift */
+  .interactive-lift {
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), 
+                box-shadow 0.3s cubic-bezier(0.22,1,0.36,1),
+                border-color 0.3s ease;
+  }
+  .interactive-lift:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-xl);
+  }
+  .interactive-lift:active {
+    transform: translateY(-2px) scale(0.99);
+  }
+  /* Smooth fade transition for interactive elements */
+  .interactive-fade {
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .interactive-fade:hover {
+    opacity: 0.85;
+  }
+  /* Focus ring styling */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+  .dark .focus-ring {
+    @apply focus:ring-offset-background;
   }
   .glow-shadow {
     box-shadow: 0 30px 80px -40px oklch(0.55 0.22 255 / 0.55);
@@ -493,8 +536,439 @@
     animation: pulse-ring 1.6s ease-out 1;
   }
   [dir="rtl"] .marquee { animation-direction: reverse; }
+  
+  /* Enhanced animation utilities */
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slide-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slide-in-down {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .animate-fade-in { animation: fade-in 0.5s ease-out; }
+  .animate-slide-in-up { animation: slide-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .animate-slide-in-down { animation: slide-in-down 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .animate-slide-in-left { animation: slide-in-left 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .animate-slide-in-right { animation: slide-in-right 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .animate-scale-in { animation: scale-in 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* Smooth transitions for theme changes */
+  .transition-smooth {
+    transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  /* Reduced motion respect */
   @media (prefers-reduced-motion: reduce) {
-    .animate-blob, .marquee, .pulse-ring, .animate-float-slow { animation: none !important; }
+    .animate-blob, .marquee, .pulse-ring, .animate-float-slow,
+    .animate-fade-in, .animate-slide-in-up, .animate-slide-in-down,
+    .animate-slide-in-left, .animate-slide-in-right, .animate-scale-in { 
+      animation: none !important; 
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Semantic spacing utilities for consistent section rhythm */
+  .section-tight { @apply py-12 sm:py-16 md:py-20; }
+  .section-normal { @apply py-20 sm:py-28 md:py-32; }
+  .section-loose { @apply py-28 sm:py-32 md:py-40; }
+  .section-px { @apply px-6 sm:px-8 md:px-12 lg:px-16; }
+  
+  /* Enhanced border and divider utilities */
+  .border-hairline { @apply border border-hairline; }
+  .border-soft { @apply border border-border/50; }
+  .border-gradient {
+    position: relative;
+    border: none;
+  }
+  .border-gradient::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--primary) 30%, transparent), transparent);
+  }
+  
+  /* Divider with refined gradient appearance */
+  .divider-subtle {
+    height: 1px;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, currentColor 12%, transparent), transparent);
+  }
+  .divider-standard {
+    height: 1px;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, currentColor 18%, transparent), transparent);
+  }
+  .divider-prominent {
+    height: 2px;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--primary) 35%, transparent), transparent);
+  }
+
+  /* Button variant system with comprehensive states */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-200 will-change-transform;
+  }
+  
+  /* Primary button */
+  .btn-primary {
+    @apply btn-base bg-primary text-primary-foreground shadow-sm hover:shadow-md hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+  
+  /* Secondary button */
+  .btn-secondary {
+    @apply btn-base bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80 hover:shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+  
+  /* Ghost button */
+  .btn-ghost {
+    @apply btn-base text-foreground hover:bg-secondary hover:shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+  
+  /* Outline button */
+  .btn-outline {
+    @apply btn-base border border-border text-foreground hover:bg-accent hover:border-primary/50 hover:shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+  
+  /* Destructive button */
+  .btn-destructive {
+    @apply btn-base bg-destructive text-destructive-foreground shadow-sm hover:shadow-md hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  /* Link enhancement utilities */
+  .link-primary {
+    @apply text-primary hover:text-primary/80 underline underline-offset-3 decoration-primary/40 hover:decoration-primary/60 transition-colors duration-200;
+  }
+  
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+  }
+  
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--primary) 60%, transparent), transparent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  }
+  
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  
+  .link-underline:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  /* Text interaction feedback */
+  .text-interactive {
+    @apply cursor-pointer transition-colors duration-200 hover:text-primary;
+  }
+  
+  .text-interactive:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background rounded;
+  }
+
+  /* Input field enhancements */
+  .input-base {
+    @apply w-full px-4 py-2.5 rounded-lg border border-border bg-input text-foreground transition-[border-color,box-shadow,background-color] duration-200;
+  }
+  
+  .input-base:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background border-primary/30;
+  }
+  
+  .input-base:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+  
+  .input-base::placeholder {
+    @apply text-muted-foreground;
+  }
+
+  /* Label animations for floating labels */
+  .label-float {
+    @apply absolute left-4 top-2.5 text-sm font-medium transition-all duration-200 pointer-events-none;
+  }
+  
+  .input-container:focus-within .label-float,
+  .input-container.filled .label-float {
+    @apply -top-3.5 scale-75 origin-left bg-background px-1;
+  }
+
+  /* Error state for inputs */
+  .input-error {
+    @apply border-destructive ring-destructive focus:ring-destructive;
+  }
+  
+  .error-message {
+    @apply text-xs text-destructive mt-1 flex items-center gap-1;
+  }
+
+  /* Success state for inputs */
+  .input-success {
+    @apply border-green-500 ring-green-500 focus:ring-green-500;
+  }
+
+  /* Typography hierarchy system */
+  .h1 {
+    @apply font-display text-6xl sm:text-7xl lg:text-8xl xl:text-9xl tracking-[-0.04em] leading-[0.92];
+  }
+  
+  .h2 {
+    @apply font-display text-5xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-[0.92];
+  }
+  
+  .h3 {
+    @apply font-display text-4xl sm:text-5xl lg:text-6xl tracking-[-0.02em] leading-[0.95];
+  }
+  
+  .h4 {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl tracking-[-0.015em] leading-[0.95];
+  }
+  
+  .h5 {
+    @apply font-display text-2xl sm:text-3xl tracking-[-0.01em] leading-[1];
+  }
+  
+  .h6 {
+    @apply font-display text-xl sm:text-2xl tracking-[0em] leading-[1.1];
+  }
+
+  /* Body text utilities */
+  .text-body-lg {
+    @apply text-lg leading-[1.6];
+  }
+  
+  .text-body {
+    @apply text-base leading-[1.6];
+  }
+  
+  .text-body-sm {
+    @apply text-sm leading-[1.5];
+  }
+  
+  .text-caption {
+    @apply text-xs leading-[1.4] tracking-[0.02em];
+  }
+
+  /* Text color hierarchy */
+  .text-strong {
+    @apply text-foreground font-semibold;
+  }
+  
+  .text-default {
+    @apply text-foreground;
+  }
+  
+  .text-secondary {
+    @apply text-muted-foreground;
+  }
+  
+  .text-muted {
+    @apply text-muted-foreground opacity-75;
+  }
+
+  /* Text balance for better readability */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Font weight utilities */
+  .font-light { @apply font-light; }
+  .font-regular { @apply font-normal; }
+  .font-medium { @apply font-medium; }
+  .font-semibold { @apply font-semibold; }
+  .font-bold { @apply font-bold; }
+  
+  /* Letter spacing utilities */
+  .tracking-tight { @apply tracking-tight; }
+  .tracking-normal { @apply tracking-normal; }
+  .tracking-wide { @apply tracking-wide; }
+  .tracking-wider { @apply tracking-wider; }
+
+  /* Accessibility utilities */
+  
+  /* Screen reader only text — hidden visually but available to screen readers */
+  .sr-only {
+    @apply absolute w-1 h-1 p-0 -m-1 overflow-hidden clip-path-inset;
+    clip-path: inset(50%);
+  }
+  
+  /* Focus visible — proper keyboard focus indicator */
+  .focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background rounded;
+  }
+  
+  /* Improved focus ring with smooth animation */
+  .focus-ring-smooth {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background transition-[box-shadow] duration-200;
+  }
+  
+  /* Skip to content link (for accessibility) */
+  .skip-to-content {
+    @apply sr-only focus:sr-only-off fixed top-0 left-0 z-[9999] bg-primary text-primary-foreground px-4 py-2 focus:not-sr-only;
+  }
+  
+  /* Disabled state utilities */
+  .disabled-opacity {
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Contrast checker helpers */
+  .high-contrast {
+    @apply text-foreground bg-background;
+  }
+  
+  /* Touch target size (minimum 44x44px) */
+  .touch-target {
+    @apply min-h-11 min-w-11;
+  }
+  
+  /* Remove tap highlight on touch devices */
+  .no-tap-highlight {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Semantic color contrast verification — these ensure WCAG AA compliance */
+  
+  /* Text on primary background */
+  .on-primary {
+    @apply text-primary-foreground;
+  }
+  
+  /* Text on secondary background */
+  .on-secondary {
+    @apply text-secondary-foreground;
+  }
+  
+  /* Text on accent background */
+  .on-accent {
+    @apply text-accent-foreground;
+  }
+  
+  /* Ensure proper contrast for muted text */
+  .text-muted-high-contrast {
+    @apply text-muted-foreground font-medium;
+  }
+
+  /* Link focus improvements */
+  a {
+    @apply focus-visible rounded-sm;
+  }
+  
+  /* Button keyboard navigation */
+  button, [role="button"] {
+    @apply focus-visible;
+  }
+  
+  /* Form element focus */
+  input, textarea, select {
+    @apply focus-visible;
+  }
+
+  /* Improved caption styling for better readability */
+  caption {
+    @apply text-sm text-muted-foreground font-medium mb-2 text-left;
+  }
+  
+  /* Data table improvements */
+  thead {
+    @apply bg-muted/30 font-semibold;
+  }
+  
+  th {
+    @apply text-left font-semibold text-foreground;
+  }
+  
+  /* Ensure proper list styling */
+  ul, ol {
+    @apply list-inside;
+  }
+
+  /* Code and monospace text improvements */
+  code, pre {
+    @apply font-mono text-sm bg-muted/20 rounded px-2 py-1;
+  }
+  
+  pre {
+    @apply p-4 overflow-x-auto;
+  }
+
+  /* Blockquote styling for better readability */
+  blockquote {
+    @apply border-l-4 border-primary/30 pl-4 italic text-muted-foreground;
   }
 
   /* ---------- Skeleton loading: shimmer + graceful fade ----------

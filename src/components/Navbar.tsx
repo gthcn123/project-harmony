@@ -92,15 +92,15 @@ export function Navbar() {
         <nav
           className={`flex flex-col items-center gap-1 rounded-full px-1 py-1.5 backdrop-blur-xl border transition-all ${
             scrolled
-              ? "bg-[var(--surface-1)]/85 border-[var(--hairline)] brand-shadow"
-              : "bg-[var(--surface-1)]/65 border-[var(--hairline)] brand-shadow-sm"
+              ? "bg-[var(--surface-1)]/90 border-[var(--hairline)] shadow-md"
+              : "bg-[var(--surface-1)]/75 border-[var(--hairline)] shadow-sm"
           }`}
         >
           {/* Brand mark — compact monogram */}
           <Link
             to="/"
             aria-label="Fares — Home"
-            className="relative grid place-items-center h-7 w-7 rounded-full font-display text-[11px] tracking-tight text-foreground hover:bg-secondary transition-colors"
+            className="relative grid place-items-center h-7 w-7 rounded-full font-display text-[11px] tracking-tight text-foreground hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
           >
             F.
           </Link>
@@ -120,7 +120,7 @@ export function Navbar() {
               toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
             }}
             aria-label={t("Toggle theme", "تبديل السمة")}
-            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
+            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
           >
             <AnimatePresence mode="wait" initial={false}>
               {theme === "light" ? (
@@ -155,7 +155,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label={t("Toggle language", "تبديل اللغة")}
-            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors"
+            className="group relative grid place-items-center h-7 w-7 rounded-full text-foreground/75 hover:text-foreground hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
           >
             <span className="font-display text-[11px] tracking-wider tabular-nums">
               {lang === "ar" ? "EN" : "ع"}

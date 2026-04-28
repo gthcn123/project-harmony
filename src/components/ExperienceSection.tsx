@@ -24,9 +24,9 @@ export function ExperienceSection() {
   return (
     <section
       id="work"
-      className="py-24 sm:py-32 relative overflow-hidden"
+      className="section-normal relative overflow-hidden"
     >
-      <div className="container mx-auto px-6 max-w-7xl relative">
+      <div className="container mx-auto section-px max-w-7xl relative">
         <Reveal>
           <p className="text-xs uppercase tracking-[0.25em] opacity-60 mb-4">
             / 03 — {t("Experience", "الخبرة")}
@@ -108,7 +108,7 @@ function ExperienceCard({
       onMouseMove={onMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group block relative rounded-3xl p-8 sm:p-10 h-full overflow-hidden transition-all hover-lift"
+      className="group block relative rounded-3xl p-8 sm:p-10 h-full overflow-hidden interactive-lift shadow-sm"
       style={{
         // Inverted surface — dark card on dark section (mirrors Projects' light card on light section)
         backgroundColor: "color-mix(in oklab, var(--background) 8%, transparent)",

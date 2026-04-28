@@ -7,8 +7,8 @@ export function ProjectsSection() {
   const { data } = useSiteData();
   const { lang, t } = useLang();
   return (
-    <section id="projects" className="py-24 sm:py-32">
-      <div className="container mx-auto px-6 max-w-7xl">
+    <section id="projects" className="section-normal">
+      <div className="container mx-auto section-px max-w-7xl">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
               / 04 — {t("Selected work", "أعمال مختارة")}
@@ -33,7 +33,7 @@ export function ProjectsSection() {
                     rel="noreferrer"
                     data-cursor="view"
                     data-cursor-label={t("Open", "افتح")}
-                    className="group block relative rounded-3xl border border-[var(--hairline)] bg-[var(--surface-1)] brand-shadow p-8 sm:p-10 h-full overflow-hidden transition-all hover:border-[color-mix(in_oklab,var(--primary)_35%,var(--hairline))] hover-lift"
+                    className="group block relative rounded-3xl border border-[var(--hairline)] bg-[var(--surface-1)] shadow-sm p-8 sm:p-10 h-full overflow-hidden transition-all hover:border-[color-mix(in_oklab,var(--primary)_35%,var(--hairline))] interactive-lift"
                   >
                     <div
                       className="pointer-events-none absolute -bottom-32 -right-32 h-64 w-64 rounded-full opacity-0 group-hover:opacity-60 blur-3xl transition-opacity duration-700"
