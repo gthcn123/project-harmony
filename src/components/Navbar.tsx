@@ -85,12 +85,12 @@ export function Navbar() {
         paddingTop: "env(safe-area-inset-top, 0px)",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
-      className="fixed top-1/2 -translate-y-1/2 z-50 left-2 sm:left-3 rtl:left-auto rtl:right-2 rtl:sm:right-3 pointer-events-none [&>*]:pointer-events-auto"
+      className="fixed top-1/2 -translate-y-1/2 z-50 right-2 sm:right-3 rtl:right-auto rtl:left-2 rtl:sm:left-3 pointer-events-none [&>*]:pointer-events-auto"
       aria-label="Primary"
     >
       <LayoutGroup id="navbar-rail">
         <nav
-          className={`flex flex-col items-center gap-1.5 rounded-full px-1.5 py-2 backdrop-blur-xl border transition-all ${
+          className={`flex flex-col items-center gap-1 rounded-full px-1 py-1.5 backdrop-blur-xl border transition-all ${
             scrolled
               ? "bg-[var(--surface-1)]/85 border-[var(--hairline)] brand-shadow"
               : "bg-[var(--surface-1)]/65 border-[var(--hairline)] brand-shadow-sm"
